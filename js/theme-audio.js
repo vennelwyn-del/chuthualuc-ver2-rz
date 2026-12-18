@@ -1,5 +1,5 @@
 /**
- * QUẢN LÝ DARK/LIGHT MODE, GATE INTRO, RADIO FM, VIDEO NỀN & VOICE + EQ
+ * QUẢN LÝ DARK/LIGHT SWEEP, GATE SHUTTER SPLIT, RADIO FM, VIDEO & VOICE + EQ
  */
 document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.SITE_CONFIG || {};
@@ -42,9 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
     bgVideo.classList.add("has-src");
   }
 
-  // --- 2. Dark / Light Mode ---
+  // --- 2. Dark / Light Mode + Hiệu ứng sóng quét ---
   const root = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
+  const themeSweep = document.getElementById("themeSweep");
   const savedTheme = localStorage.getItem("ctl_theme") || "dark";
   root.setAttribute("data-theme", savedTheme);
   if (themeBtn) themeBtn.textContent = savedTheme === "dark" ? "☾" : "☀";
@@ -54,6 +55,11 @@ document.addEventListener("DOMContentLoaded", () => {
     root.setAttribute("data-theme", next);
     localStorage.setItem("ctl_theme", next);
     themeBtn.textContent = next === "dark" ? "☾" : "☀";
+    if (themeSweep) {
+      themeSweep.classList.remove("active");
+      void themeSweep.offsetWidth; // Kích hoạt lại animation
+      themeSweep.classList.add("active");
+    }
   });
 
   // --- 3. Radio FM Player ---
@@ -138,14 +144,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const radioPopover = document.getElementById("radioPopover");
-  document.getElementById("radioToggleBtn")?.addEventListener("click", () => {
-    radioPopover?.classList.toggle("open");
-  });
-  document.getElementById("radioCloseBtn")?.addEventListener("click", () => {
-    radioPopover?.classList.remove("open");
-  });
+  document.getElementById("radioToggleBtn")?.addEventListener("click", () => radioPopover?.classList.toggle("open"));
+  document.getElementById("radioCloseBtn")?.addEventListener("click", () => radioPopover?.classList.remove("open"));
 
-  // Video sound toggle
   const videoMuteBtn = document.getElementById("videoMuteBtn");
   videoMuteBtn?.addEventListener("click", () => {
     if (!bgVideo || !bgVideo.src) {
@@ -156,17 +157,23 @@ document.addEventListener("DOMContentLoaded", () => {
     videoMuteBtn.textContent = bgVideo.muted ? "🔇 Video: Tắt" : "🔊 Video: Bật";
   });
 
-  // --- 4. Gate Intro ---
+  // --- 4. Gate Shutter Split Animation ---
   const gate = document.getElementById("gateOverlay");
   const enterPage = (withMusic) => {
-    gate?.classList.add("hidden");
+    if (!gate) return;
+    gate.classList.add("splitting");
+    setTimeout(() => {
+      gate.classList.add("hidden");
+    }, 700);
     if (withMusic && tracks[trackIdx]?.src && !isPlaying) toggleRadio();
   };
   document.getElementById("enterWithMusic")?.addEventListener("click", () => enterPage(true));
   document.getElementById("enterSilent")?.addEventListener("click", () => enterPage(false));
-  document.getElementById("reopenGateBtn")?.addEventListener("click", () => gate?.classList.remove("hidden"));
+  document.getElementById("reopenGateBtn")?.addEventListener("click", () => {
+    gate?.classList.remove("hidden", "splitting");
+  });
 
-  // --- 5. Voice Archive ---
+  // --- 5. Voice Archive + Sóng EQ trực tiếp ---
   const voiceAudio = new Audio();
   const voiceListEl = document.getElementById("voiceList");
   const voices = cfg.voices || [];
@@ -176,16 +183,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderVoices = () => {
     if (!voiceListEl) return;
     voiceListEl.innerHTML = voices
-      .map(
-        (v, i) => `
-      <button type="button" class="voice-item ${i === activeVoiceIdx ? "active" : ""}" data-idx="${i}">
+      .map((v, i) => {
+        const isActive = i === activeVoiceIdx;
+        return `
+      <button type="button" class="voice-item ${isActive ? "active" : ""}" data-idx="${i}">
         <div>
           <strong>${v.title}</strong>
           <span>${v.caption}</span>
         </div>
-        <span style="font-size:0.78rem; color:var(--accent-neon); white-space:nowrap;">▶ ${v.duration}</span>
-      </button>`
-      )
+        <div style="display:flex; align-items:center; gap:10px; white-space:nowrap;">
+          ${isActive ? `<span class="eq-bars playing"><span></span><span></span><span></span><span></span></span>` : ""}
+          <span style="font-size:0.78rem; color:var(--accent-neon);">▶ ${v.duration}</span>
+        </div>
+      </button>`;
+      })
       .join("");
 
     voiceListEl.querySelectorAll(".voice-item").forEach((btn) => {

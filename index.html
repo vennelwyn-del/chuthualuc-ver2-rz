@@ -20,6 +20,13 @@
   <link rel="stylesheet" href="css/sections.css" />
 </head>
 <body>
+<div class="ambient-glow"></div>
+  <div class="bg-hanzi-watermark">周承陆 · 香港夜雨</div>
+  <div id="cursorSpotlight" class="cursor-spotlight"></div>
+  <div id="themeSweep" class="theme-sweep"></div>
+  <video id="bgVideo" class="bg-video" autoplay loop muted playsinline></video>
+  <canvas id="rainCanvas"></canvas>
+  <div id="bladeProgress" class="blade-progress"></div>
   <!-- Nền Hào Quang Đèn Lồng, Spotlight PC, Video & Canvas Mưa Đêm -->
   <div class="ambient-glow"></div>
   <div id="cursorSpotlight" class="cursor-spotlight"></div>
@@ -157,14 +164,16 @@
             <span>红灯 · 夜港</span>
           </div>
 
+          <!-- Nút CTA -->
           <div class="hero-cta">
-            <a id="heroAiLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">✦ Mở Google AI Studio ↗</a>
-            <a href="#guide" class="btn btn-ghost">✎ Mẫu Hồ Sơ Thiếu Gia</a>
+            <a id="heroAiLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-magnetic">✦ Mở Google AI Studio ↗</a>
+            <a href="#guide" class="btn btn-ghost btn-magnetic">✎ Mẫu Hồ Sơ Thiếu Gia</a>
           </div>
         </div>
 
         <div class="hero-visual" data-reveal="right">
-          <div id="heroTiltCard" class="portrait-card zoomable-frame">
+         <div id="heroTiltCard" class="portrait-card zoomable-frame">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
             <img id="heroPortraitImg" alt="Chân dung Chu Thừa Lục" />
             <div class="portrait-placeholder">
               <div class="mini-lantern">陆</div>
@@ -192,6 +201,21 @@
         </div>
       </div>
     </section>
+    <!-- Đặt ngay sau </section> của Hero -->
+    <div class="neon-marquee">
+      <div class="marquee-track">
+        <span><b>周承陆</b> · CẢNG THƠM MƯA ĐÊM</span>
+        <span>✦ VICTORIA PEAK · 23:45</span>
+        <span><b>VÕ QUÁN KIẾM ĐẠO</b> · BÁN SƠN</span>
+        <span>✦ CẢNG KWAI CHUNG · CỬU LONG</span>
+        <span><b>36 TUỔI</b> · KỶ LUẬT THÉP 80/20</span>
+        <span><b>周承陆</b> · CẢNG THƠM MƯA ĐÊM</span>
+        <span>✦ VICTORIA PEAK · 23:45</span>
+        <span><b>VÕ QUÁN KIẾM ĐẠO</b> · BÁN SƠN</span>
+        <span>✦ CẢNG KWAI CHUNG · CỬU LONG</span>
+        <span><b>36 TUỔI</b> · KỶ LUẬT THÉP 80/20</span>
+      </div>
+    </div>
 
     <!-- 壹 · HỒ SƠ CƠ BẢN -->
     <section id="backstory" class="section">
@@ -214,6 +238,7 @@
         </div>
 
         <div class="info-grid" data-reveal>
+            <div class="info-grid stagger-grid" data-reveal></div>
           <div class="info-card">
             <h5>Thông tin chung</h5>
             <p>36 tuổi | Cao 1m86 | Giao tiếp thành thạo tiếng Quảng Đông, Phổ thông, tiếng Anh và tiếng Nhật | Xưng hô mặc định: <strong>Tôi – Cậu chủ</strong>.</p>
@@ -253,6 +278,7 @@
         </div>
 
         <div class="card-grid-4" data-reveal>
+            <div class="card-grid-4 stagger-grid" data-reveal></div>
           <article class="wardrobe-card" data-category="duty">
             <div class="media-frame zoomable-frame">
               <img id="wardrobeSuitImg" alt="Âu phục đen hộ tống" />
@@ -337,6 +363,7 @@
         </div>
 
         <div class="location-grid" data-reveal>
+            <div class="location-grid stagger-grid" data-reveal></div>
           <article class="location-card">
             <div class="media-frame zoomable-frame">
               <img id="locPeakImg" alt="Đỉnh Thái Bình" />
@@ -411,6 +438,7 @@
         </div>
 
         <div class="rules-grid" data-reveal>
+            <div class="rules-grid stagger-grid" data-reveal></div>
           <div class="rule-card">
             <div class="rule-num">01</div>
             <h4>Kỷ luật thép 80/20</h4>
@@ -446,6 +474,7 @@
         </div>
 
         <div class="npc-grid" data-reveal>
+            <div class="npc-grid stagger-grid" data-reveal></div>
           <div class="npc-card">
             <h4>Lão Gia</h4>
             <span class="npc-role">62 tuổi · Đương gia tối cao</span>
