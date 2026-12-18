@@ -1,0 +1,64 @@
+/* =========================================================
+   BIẾN MÀU SẮC — HONG KONG NEON LANTERN & MIDNIGHT INDIGO
+   Đồng bộ 5 tông màu từ bảng palette tham chiếu
+   ========================================================= */
+:root {
+  /* DARK MODE (Mặc định): Đêm Cửu Long & Đèn Lồng Đỏ */
+  --bg-primary: #080b10;        /* Midnight Ink Black */
+  --bg-secondary: #0b1a3c;      /* Deep Indigo Night */
+  --bg-harbor: #0e326b;         /* Cold Harbor Blue */
+
+  --bg-card: rgba(11, 20, 42, 0.78);
+  --bg-glass: rgba(8, 11, 16, 0.84);
+  --bg-elevated: #0d162c;
+
+  --text-primary: #f2f4f8;
+  --text-secondary: #b5bfd4;
+  --text-muted: #7684a3;
+
+  --accent-neon: #f70a4b;       /* Hot Lantern Neon Crimson */
+  --accent-carmine: #b80439;    /* Deep Lantern Red */
+  --accent-blue: #2d6cdf;       /* Electric Harbor Highlight */
+
+  --accent-neon-soft: rgba(247, 10, 75, 0.14);
+  --accent-blue-soft: rgba(14, 50, 107, 0.36);
+
+  --border-subtle: rgba(45, 108, 223, 0.24);
+  --border-strong: rgba(247, 10, 75, 0.48);
+  --shadow-card: 0 18px 42px rgba(3, 6, 14, 0.65);
+
+  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-hanzi: "Noto Serif SC", "Songti SC", serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  /* LIGHT MODE: Sương Sáng Cảng Thơm (Trắng ngà - Xanh đêm - Đỏ chu sa) */
+  --bg-primary: #f4f6fb;
+  --bg-secondary: #e7ecf7;
+  --bg-harbor: #d8e1f3;
+
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-glass: rgba(244, 246, 251, 0.9);
+  --bg-elevated: #ffffff;
+
+  --text-primary: #0b1a3c;      /* Deep Indigo Ink */
+  --text-secondary: #2e3e63;
+  --text-muted: #667596;
+
+  --accent-neon: #d1083f;       /* Refined Crimson */
+  --accent-carmine: #9e0430;
+  --accent-blue: #0e326b;       /* Harbor Blue */
+
+  --accent-neon-soft: rgba(209, 8, 63, 0.1);
+  --accent-blue-soft: rgba(14, 50, 107, 0.1);
+
+  --border-subtle: rgba(14, 50, 107, 0.18);
+  --border-strong: rgba(209, 8, 63, 0.42);
+  --shadow-card: 0 14px 34px rgba(11, 26, 60, 0.08);
+}

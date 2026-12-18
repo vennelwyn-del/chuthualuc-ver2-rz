@@ -1,0 +1,319 @@
+/* =========================================================
+   THIẾT LẬP CƠ BẢN, GPU ANIMATION & NỀN ĐÈN LỒNG MƯA ĐÊM
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.68;
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Hào quang Đèn Lồng & Vịnh Cảng tĩnh (GPU-friendly, không blur động) */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(247, 10, 75, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(14, 50, 107, 0.32) 0%, transparent 48%),
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+[data-theme="light"] .ambient-glow {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(209, 8, 63, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(14, 50, 107, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+/* Spotlight theo chuột (chỉ bật trên PC/Laptop) */
+.cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  margin: -220px 0 0 -220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 10, 75, 0.09) 0%, rgba(14, 50, 107, 0.06) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+@media (hover: none), (max-width: 900px) {
+  .cursor-spotlight {
+    display: none !important;
+  }
+}
+
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.16;
+  pointer-events: none;
+  display: none;
+}
+
+.bg-video.has-src {
+  display: block;
+}
+
+#rainCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Thanh tiến trình lưỡi kiếm trên cùng */
+.blade-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 1500;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-neon));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-carmine), var(--bg-harbor));
+  border-radius: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* Nút bấm có hiệu ứng ánh sáng lướt (GPU transform) */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s var(--ease-noir), border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.55s var(--ease-noir);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-neon), var(--accent-carmine));
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-ghost {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-neon);
+  color: var(--accent-neon);
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 76px 0;
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+/* Tiêu đề từng phần + đường chém Katana */
+.section-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.section-hanzi {
+  display: inline-block;
+  font-family: var(--font-hanzi);
+  font-size: 0.88rem;
+  letter-spacing: 0.26em;
+  color: var(--accent-neon);
+  margin-bottom: 6px;
+}
+
+.section-sub {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.slash-line {
+  width: 96px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--accent-neon), var(--accent-blue), transparent);
+  transform: scaleX(0);
+  transition: transform 0.75s var(--ease-noir);
+}
+
+.reveal-visible .slash-line {
+  transform: scaleX(1);
+}
+
+/* Reveal Animation tối ưu GPU */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s var(--ease-noir), transform 0.65s var(--ease-noir);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+[data-reveal].reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Keyframes nhẹ nhàng */
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes neonPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+/* Tắt animation nếu người dùng bật Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Toast thông báo */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-neon);
+  color: var(--text-primary);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}

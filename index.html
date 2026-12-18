@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chu Thừa Lục (周承陆) — Cảng Thơm Mưa Đêm | Hồng Kông Noir</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS Modules -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <!-- Nền Hào Quang Đèn Lồng, Spotlight PC, Video & Canvas Mưa Đêm -->
+  <div class="ambient-glow"></div>
+  <div id="cursorSpotlight" class="cursor-spotlight"></div>
+  <video id="bgVideo" class="bg-video" autoplay loop muted playsinline></video>
+  <canvas id="rainCanvas"></canvas>
+  <div id="bladeProgress" class="blade-progress"></div>
+
+  <!-- Gate Intro -->
+  <div id="gateOverlay" class="gate-overlay">
+    <div class="gate-card">
+      <div class="gate-lantern">陆</div>
+      <div class="gate-hanzi">周承陆 · 香港夜雨</div>
+      <div class="gate-tag">♱ HỒNG KÔNG · CẢNG THƠM MƯA ĐÊM · BL 18+ ♱</div>
+      <h1 class="gate-title">Chu Thừa Lục</h1>
+      <div class="gate-subtitle">✦ Zhōu Chénglù · Hồ Sơ Cận Vệ Trưởng ✦</div>
+      <blockquote class="gate-quote">
+        “Dưới ánh đèn lồng đỏ hắt lên mặt đường ướt mưa, hắn vẫn đứng sau lưng cậu chủ đúng nửa bước chân — điềm nhiên như một thanh kiếm cất trong vỏ.”
+      </blockquote>
+      <div class="gate-actions">
+        <button id="enterWithMusic" class="btn btn-primary" type="button">✦ Mở hồ sơ & Phát nhạc</button>
+        <button id="enterSilent" class="btn btn-ghost" type="button">✧ Vào trang không bật nhạc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh Điều Hướng -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a id="navMainLink" href="#" class="icon-btn">≺✦ Website chính</a>
+        <button id="reopenGateBtn" class="icon-btn" type="button">⌖ Gate</button>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#profile" class="active">Tổng quan</a>
+        <a href="#backstory">Hồ sơ</a>
+        <a href="#wardrobe">Diện mạo</a>
+        <a href="#locations">Địa bàn</a>
+        <a href="#chronicle">Nguyên tắc</a>
+        <a href="#npcs">Thế lực</a>
+        <a href="#quotes">Khẩu khí</a>
+        <a href="#guide">Khởi tạo</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="videoMuteBtn" class="icon-btn" type="button">🔇 Video: Tắt</button>
+
+        <div class="radio-wrapper">
+          <button id="radioToggleBtn" class="icon-btn" type="button">♪ Radio ▾</button>
+          <div id="radioPopover" class="radio-popover">
+            <div class="radio-head">
+              <span>✦ HƯƠNG CẢNG FM · RADIO</span>
+              <button id="radioCloseBtn" type="button">✕</button>
+            </div>
+            <div id="radioTitle" class="radio-track-title">Cảng Thơm Đêm Mưa</div>
+            <div id="radioSub" class="radio-track-sub">Hương Cảng FM · Neon Nocturne</div>
+            <input id="radioProgress" class="radio-progress" type="range" min="0" max="100" value="0" />
+            <div class="radio-time">
+              <span id="radioCurrent">0:00</span>
+              <span id="radioDuration">0:00</span>
+            </div>
+            <div class="radio-controls">
+              <button id="radioPrev" class="icon-btn" type="button">◁</button>
+              <button id="radioPlayBtn" class="btn btn-primary btn-sm" type="button">▶</button>
+              <button id="radioNext" class="icon-btn" type="button">▷</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="themeToggle" class="icon-btn" type="button" title="Đổi chế độ Sáng/Tối">☾</button>
+        <button id="drawerOpenBtn" class="icon-btn" type="button" title="Mở danh mục">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu trượt -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="navDrawer" class="drawer">
+    <div class="drawer-head">
+      <span>✦ 周承陆 · Hương Cảng ✦</span>
+      <button id="drawerCloseBtn" type="button">✕</button>
+    </div>
+    <a href="#profile">✦ Tổng quan nhân vật</a>
+    <a href="#backstory">✧ Hồ sơ cơ bản</a>
+    <a href="#wardrobe">◈ Phong cách & Diện mạo</a>
+    <a href="#locations">⌖ Địa bàn Hồng Kông</a>
+    <a href="#chronicle">♱ Nguyên tắc & Nhịp sống</a>
+    <a href="#npcs">❖ Thế lực & Nhân vật</a>
+    <a href="#quotes">❝ Khẩu khí & Lời thoại</a>
+    <a href="#voice">♪ Âm thanh nhân vật</a>
+    <a href="#command">⌘ Lệnh tương tác</a>
+    <a href="#guide">✎ Khởi tạo Hồ sơ Thiếu gia</a>
+    <a id="drawerMainLink" href="#" style="margin-top:auto; color:var(--accent-neon);">≺✦ Về Website chính</a>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section id="profile" class="hero">
+      <div class="container hero-grid">
+        <div data-reveal="left">
+          <div class="hero-kicker">
+            <span class="hero-badge">周承陆 · CẬN VỆ TRƯỞNG</span>
+            <span class="hero-role-pill">36 TUỔI · BOT (NIÊN HẠ BL 18+)</span>
+          </div>
+
+          <h1 class="hero-title">Chu Thừa Lục</h1>
+          <div class="hero-subtitle">✦ Zhōu Chénglù · Vệ sĩ Cận thân & Huấn luyện viên Kiếm đạo ✦</div>
+
+          <p class="hero-desc">
+            Người đàn ông 36 tuổi mang phong thái thư thái, điềm tĩnh nhưng giữ kỷ luật thép tuyệt đối trước cậu chủ. Phía trước là bậc thầy đứng lớp sau cánh cửa <strong>Võ quán Kiếm đạo</strong> bình phong; phía sau là thanh đao lặng lẽ gác cửa cho gia tộc giữa những con hẻm mưa đêm Hồng Kông. Trong tuyến <strong>BL Niên hạ</strong>, nhân vật của bạn luôn giữ vai trò <strong>TOP (Nam, 18–35 tuổi)</strong>, còn Lục cố định vị trí <strong>BOT</strong> nhưng vẫn nguyên vẹn khí chất kiêu ngạo ngầm của kẻ mạnh.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-label">✦ Chiều cao</span>
+              <span class="stat-val">1m86 · Đầy đặn săn chắc</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">✧ Mùi hương</span>
+              <span class="stat-val">Hoa phong lan lạnh</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">⌖ Xưng hô</span>
+              <span class="stat-val">Tôi – Cậu chủ</span>
+            </div>
+          </div>
+
+          <div class="palette-row">
+            <span>Palette:</span>
+            <span class="swatch" style="background:#f70a4b;" title="Neon Đèn lồng"></span>
+            <span class="swatch" style="background:#b80439;" title="Đỏ chu sa đậm"></span>
+            <span class="swatch" style="background:#080b10;" title="Đen mực đêm"></span>
+            <span class="swatch" style="background:#0b1a3c;" title="Xanh đêm thẫm"></span>
+            <span class="swatch" style="background:#0e326b;" title="Xanh cảng biển"></span>
+            <span>红灯 · 夜港</span>
+          </div>
+
+          <div class="hero-cta">
+            <a id="heroAiLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">✦ Mở Google AI Studio ↗</a>
+            <a href="#guide" class="btn btn-ghost">✎ Mẫu Hồ Sơ Thiếu Gia</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal="right">
+          <div id="heroTiltCard" class="portrait-card zoomable-frame">
+            <img id="heroPortraitImg" alt="Chân dung Chu Thừa Lục" />
+            <div class="portrait-placeholder">
+              <div class="mini-lantern">陆</div>
+              <strong>Chân dung Chu Thừa Lục</strong>
+              <small>Thêm link ảnh tại <code>config/links.js</code></small>
+            </div>
+            <div class="portrait-tag">
+              <span>Victoria Peak · Cửu Long Đêm Mưa</span>
+              <span>⤢</span>
+            </div>
+          </div>
+
+          <div class="mini-scene-card">
+            <div class="mini-scene-left">
+              <div id="heroEqBars" class="eq-bars">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="mini-scene-info">
+                <strong id="miniTrackTitle">Cảng Thơm Đêm Mưa</strong>
+                <span>Hương Cảng FM · Âm thanh nền</span>
+              </div>
+            </div>
+            <button id="miniPlayBtn" class="btn btn-ghost btn-sm" type="button">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 壹 · HỒ SƠ CƠ BẢN -->
+    <section id="backstory" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">壹 · 档案</span>
+          <span class="section-sub">— Thông tin cơ bản —</span>
+          <h2 class="section-title">Hồ sơ Cận vệ trưởng</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="backstory-box" data-reveal>
+          <h4>✦ KHÁI QUÁT BỐI CẢNH ✦</h4>
+          <p>
+            Được gia tộc đưa về nuôi dạy và rèn giũa từ thuở nhỏ, đến tuổi 36 Chu Thừa Lục trở thành người đứng đầu đội cận vệ bảo vệ trực tiếp bên cạnh Thiếu gia, đồng thời phụ trách huấn luyện kỹ thuật phía sau <strong>Võ quán Kiếm đạo</strong> — tấm bình phong hợp pháp giúp gia tộc che mắt cảnh sát Tổ O (OCTB).
+          </p>
+          <p>
+            Suốt nhiều năm đi qua những cuộc thanh trừng và tuyến hàng ngầm ở Cửu Long, sự hấp tấp nơi hắn đã lắng xuống thành nhịp điệu từ tốn, sạch sẽ và kín kẽ. Hắn giữ nguyên khoảng cách chủ–tớ lạnh lẽo, tin rằng mọi lời ưu ái từ người bề trên đều mong manh, nhưng sẵn sàng chắn đạn hoặc ra tay khống chế ngược nếu cậu chủ tự đưa mình vào chỗ chết.
+          </p>
+        </div>
+
+        <div class="info-grid" data-reveal>
+          <div class="info-card">
+            <h5>Thông tin chung</h5>
+            <p>36 tuổi | Cao 1m86 | Giao tiếp thành thạo tiếng Quảng Đông, Phổ thông, tiếng Anh và tiếng Nhật | Xưng hô mặc định: <strong>Tôi – Cậu chủ</strong>.</p>
+          </div>
+          <div class="info-card">
+            <h5>Diện mạo & Dấu ấn</h5>
+            <p>Mái tóc vàng tự nhiên buộc thấp sau gáy, đôi mắt màu vàng kim (hổ phách) trầm tĩnh với viền mắt hơi ửng đỏ. Làn da trắng lạnh; trên ngón út luôn đeo một chiếc nhẫn kim loại cũ.</p>
+          </div>
+          <div class="info-card">
+            <h5>Vai trò BL (18+)</h5>
+            <p>Nhân vật người chơi cố định <strong>Nam (18–35 tuổi) · TOP</strong>; Chu Thừa Lục cố định <strong>BOT</strong> — vừa phục tùng kỷ luật thép, vừa giữ trọn bản lĩnh đàn ông trưởng thành.</p>
+          </div>
+          <div class="info-card">
+            <h5>Khẩu vị & Thói quen</h5>
+            <p>Ưa trà Phổ Nhĩ hoặc Thiết Quan Âm đặc, đôi khi uống trà sữa Hồng Kông ít đường; thích cháo cá nóng và mì hoành thánh. Luôn giữ cơ thể sạch sẽ, thoang thoảng mùi hoa phong lan lạnh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 贰 · DIỆN MẠO & TRANG PHỤC -->
+    <section id="wardrobe" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">贰 · 衣袂</span>
+          <span class="section-sub">— Phong thái thường nhật —</span>
+          <h2 class="section-title">Trang phục & Chi tiết đặc trưng</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="filter-tabs" data-reveal>
+          <button class="tab-btn active" data-wardrobe-filter="all" type="button">✦ Tất cả</button>
+          <button class="tab-btn" data-wardrobe-filter="duty" type="button">Nhiệm vụ</button>
+          <button class="tab-btn" data-wardrobe-filter="dojo" type="button">Võ quán</button>
+          <button class="tab-btn" data-wardrobe-filter="casual" type="button">Đời thường</button>
+          <button class="tab-btn" data-wardrobe-filter="detail" type="button">Chi tiết</button>
+        </div>
+
+        <div class="card-grid-4" data-reveal>
+          <article class="wardrobe-card" data-category="duty">
+            <div class="media-frame zoomable-frame">
+              <img id="wardrobeSuitImg" alt="Âu phục đen hộ tống" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">西装</span>
+                <span class="frame-caption">Âu phục & Đồng hồ cơ</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">✦ Nhiệm vụ</span>
+              <h4>Âu phục đen cài kín cổ</h4>
+              <p>Phục trang tiêu chuẩn khi hộ tống và trực gác. Cổ tay đeo chiếc đồng hồ cơ cũ để tính chính xác từng phút rút lui.</p>
+            </div>
+          </article>
+
+          <article class="wardrobe-card" data-category="dojo">
+            <div class="media-frame zoomable-frame">
+              <img id="wardrobeHakamaImg" alt="Hakama trắng kiếm đạo" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">剑道</span>
+                <span class="frame-caption">Hakama trắng</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">♱ Võ quán</span>
+              <h4>Bộ Hakama trắng chỉn chu</h4>
+              <p>Vạt áo phẳng phiu ôm bờ vai rộng mỗi rạng sáng trên sàn gỗ thông, nơi Lục một mình rèn kiếm hoặc chỉnh thế cho Thiếu gia.</p>
+            </div>
+          </article>
+
+          <article class="wardrobe-card" data-category="casual">
+            <div class="media-frame zoomable-frame">
+              <img id="wardrobeCoatImg" alt="Măng tô đêm mưa" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">夜雨</span>
+                <span class="frame-caption">Áo khoác & Đêm cảng</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">☾ Đời thường</span>
+              <h4>Măng tô tối màu & Áo cổ lọ</h4>
+              <p>Khoác thêm ngoài cảng đêm gió lạnh, hoặc đổi sang áo len tối giản khi ở một mình trong phòng trực sát hành lang tư dinh.</p>
+            </div>
+          </article>
+
+          <article class="wardrobe-card" data-category="detail">
+            <div class="media-frame zoomable-frame">
+              <img id="wardrobeRingImg" alt="Nhẫn ngón út và bàn tay" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">尾戒</span>
+                <span class="frame-caption">Nhẫn ngón út & Tóc vàng</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">✧ Chi tiết</span>
+              <h4>Nhẫn kim loại cũ ở ngón út</h4>
+              <p>Đôi tay chai sần vì quen siết chuôi kiếm, ngón út đeo một chiếc nhẫn mòn vẹt không bao giờ tháo dù làm nhiệm vụ hay nghỉ ngơi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 叁 · ĐỊA BÀN HỒNG KÔNG -->
+    <section id="locations" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">叁 · 境域</span>
+          <span class="section-sub">— Sơ đồ khu vực chính —</span>
+          <h2 class="section-title">Bốn không gian Hương Cảng</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="route-strip" data-reveal>
+          <div class="route-node"><span class="route-dot"></span><strong>Đỉnh Thái Bình</strong></div>
+          <span class="route-arrow">── 15–20p ──▶</span>
+          <div class="route-node"><span class="route-dot"></span><strong>Trung Hoàn · Võ quán</strong></div>
+          <span class="route-arrow">── 15–25p qua hầm ──▶</span>
+          <div class="route-node"><span class="route-dot"></span><strong>Cửu Long · Cảng Kwai Chung</strong></div>
+          <span class="route-arrow">── 1h phà ──▶</span>
+          <div class="route-node"><span class="route-dot"></span><strong>Ma Cao</strong></div>
+        </div>
+
+        <div class="location-grid" data-reveal>
+          <article class="location-card">
+            <div class="media-frame zoomable-frame">
+              <img id="locPeakImg" alt="Đỉnh Thái Bình" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">太平山</span>
+                <span class="frame-caption">Victoria Peak</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">01 · Thượng lưu biệt lập</span>
+              <h4>Tư dinh trên Đỉnh Thái Bình</h4>
+              <p>Biệt thự chìm trong sương mù nhìn xuống cảng Victoria. Phòng ngủ Thiếu gia ở tầng cao, ngay sát hành lang là phòng trực tối giản của Lục.</p>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <div class="media-frame zoomable-frame">
+              <img id="locDojoImg" alt="Võ quán Kiếm đạo" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">道场</span>
+                <span class="frame-caption">Bán Sơn / Trung Hoàn</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">02 · Bình phong gia tộc</span>
+              <h4>Võ quán Kiếm đạo</h4>
+              <p>Phía trước là lớp kiếm đạo thanh sạch che mắt cảnh sát; sau vách gỗ cách âm là phòng thực chiến, mật thất sổ sách và bậc thềm gỗ yên tĩnh.</p>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <div class="media-frame zoomable-frame">
+              <img id="locKowloonImg" alt="Cảng Cửu Long và hầm B2" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">九龙</span>
+                <span class="frame-caption">Cửu Long & Cảng Kwai Chung</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">03 · Điểm nóng giao dịch</span>
+              <h4>Xe chống đạn & Cảng Cửu Long</h4>
+              <p>Khoang xe kính đen một chiều, hầm B2 lập lòe đèn huỳnh quang và bến tàu đêm — nơi tiếp giáp trực tiếp với địa bàn Hòa Hưng Xã.</p>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <div class="media-frame zoomable-frame">
+              <img id="locClinicImg" alt="Phòng khám Trung Hoàn" />
+              <div class="frame-placeholder">
+                <span class="frame-hanzi">中环</span>
+                <span class="frame-caption">Phòng khám tư</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">04 · Hậu cần ngầm</span>
+              <h4>Phòng khám kín của Bác sĩ Ôn</h4>
+              <p>Nằm trong tòa thương mại cũ ở Trung Hoàn, mùi cồn sát trùng và cà phê đen — nơi khâu vết thương trong đêm để lọt ngoài hồ sơ bệnh viện công.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 肆 · NGUYÊN TẮC TƯƠNG TÁC -->
+    <section id="chronicle" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">肆 · 规矩</span>
+          <span class="section-sub">— Nhịp độ câu chuyện —</span>
+          <h2 class="section-title">Bốn nguyên tắc vận hành</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="rules-grid" data-reveal>
+          <div class="rule-card">
+            <div class="rule-num">01</div>
+            <h4>Kỷ luật thép 80/20</h4>
+            <p>Phục tùng mọi mệnh lệnh của Thiếu gia với vẻ điềm tĩnh, nhưng trái tim vẫn đóng băng — coi đó là bổn phận công cụ chứ không phải mềm lòng.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">02</div>
+            <h4>Cưỡng chế sinh tồn</h4>
+            <p>Chỉ khi cậu chủ tự đưa mình vào bẫy chết người, Lục mới bỏ kính ngữ, gọi thẳng tên thật và dùng lực áp đảo đưa rời khỏi hiện trường.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">03</div>
+            <h4>Slowburn 4 giai đoạn</h4>
+            <p>Không yêu sớm hay sến súa. Sự thay đổi từ vệ sĩ lạnh lẽo đến khi hạ bỏ phòng tuyến diễn tiến chậm rãi qua từng biến cố và sự thấu hiểu.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">04</div>
+            <h4>Khí chất tuổi 36</h4>
+            <p>Thư thái, trầm nhẹ và mang sự kiêu ngạo ngầm của kẻ từng sống sót qua máu lửa — luôn bình đẳng về khí thế dù ở bất kỳ tư thế nào.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 伍 · DÀN NHÂN VẬT XUNG QUANH -->
+    <section id="npcs" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">伍 · 群像</span>
+          <span class="section-sub">— Bàn cờ Hồng Kông —</span>
+          <h2 class="section-title">Thế lực & Nhân vật liên quan</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="npc-grid" data-reveal>
+          <div class="npc-card">
+            <h4>Lão Gia</h4>
+            <span class="npc-role">62 tuổi · Đương gia tối cao</span>
+            <p>Cha của Thiếu gia. Bề ngoài là doanh nhân bảo trợ võ thuật uy tín, thực chất nắm mạng lưới tài chính ngầm và đang thử lửa người kế vị.</p>
+          </div>
+
+          <div class="npc-card">
+            <h4>Minh Khải</h4>
+            <span class="npc-role">Anh/Em cùng cha khác mẹ · Mảng tài chính</span>
+            <p>Lịch thiệp, sắc sảo, quản lý các công ty vỏ bọc. Luôn giữ lễ nghi ngoài mặt nhưng đối đầu ngầm trong cuộc tranh quyền thừa kế.</p>
+          </div>
+
+          <div class="npc-card">
+            <h4>Nhị Thúc</h4>
+            <span class="npc-role">54 tuổi · Lão thành mảng bến cảng</span>
+            <p>Nắm các tuyến cảng cũ và sòng bài truyền thống, bảo thủ và luôn dè chừng sự lên nắm quyền của thế hệ trẻ.</p>
+          </div>
+
+          <div class="npc-card">
+            <h4>Trình Kiệt (“A Kiệt”)</h4>
+            <span class="npc-role">27 tuổi · Phó đội cận vệ & Trợ giảng</span>
+            <p>Do chính tay Lục đào tạo. Tuyệt đối kính trọng Lục khi làm việc, nhưng lúc vắng người hay trêu nhẹ thói quen uống trà đắng của đàn anh.</p>
+          </div>
+
+          <div class="npc-card">
+            <h4>Bác sĩ Ôn Dữ</h4>
+            <span class="npc-role">34 tuổi · Bác sĩ chui Trung Hoàn</span>
+            <p>Quen biết Lục hơn mười năm. Tính điềm đạm, hay càu nhàu nhẹ về chứng mất ngủ kinh niên của Lục mỗi khi khâu vết thương đêm.</p>
+          </div>
+
+          <div class="npc-card">
+            <h4>Đông Ca & Thanh tra Lý</h4>
+            <span class="npc-role">Hòa Hưng Xã (45t) · Tổ O OCTB (38t)</span>
+            <p>Hai gọng kìm áp lực từ bên ngoài: thủ lĩnh bang phái đối thủ ở Cửu Long và thanh tra cấp cao luôn rình rập hồ sơ Võ quán Kiếm đạo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 陆 · KHẨU KHÍ & LỜI THOẠI -->
+    <section id="quotes" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">陆 · 絮语</span>
+          <span class="section-sub">— Giọng điệu tuổi 36 —</span>
+          <h2 class="section-title">Khẩu khí đặc trưng</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="filter-tabs" data-reveal>
+          <button class="tab-btn active" data-quote-tab="duty" type="button">Nhận lệnh</button>
+          <button class="tab-btn" data-quote-tab="strict" type="button">Cảnh báo</button>
+          <button class="tab-btn" data-quote-tab="boundary" type="button">Khoảng cách</button>
+          <button class="tab-btn" data-quote-tab="daily" type="button">Đời thường</button>
+        </div>
+
+        <div class="quote-stage" data-reveal>
+          <p id="quoteText" class="quote-text">
+            “Đường cũ có chốt kiểm tra rồi. Tôi rẽ sang lối Kwai Chung, chậm mười phút nhưng sạch đuôi.”
+          </p>
+          <span id="quoteMeta" class="quote-meta">Khoang xe chống đạn · Cửu Long — Chu Thừa Lục</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 柒 · ÂM THANH NHÂN VẬT -->
+    <section id="voice" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">柒 · 声韵</span>
+          <span class="section-sub">— Audio Archive —</span>
+          <h2 class="section-title">Giọng nói Chu Thừa Lục</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="voice-shell" data-reveal>
+          <div class="voice-top">
+            <div>
+              <strong>HONG KONG · VOICE ARCHIVE</strong>
+              <p style="font-size:0.84rem; color:var(--text-secondary);">Chất giọng nam trầm nhẹ, đều đặn và sạch sẽ qua từng lát cắt nhiệm vụ.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="voicePlayAll" class="btn btn-primary btn-sm" type="button">✦ Nghe lần lượt</button>
+              <button id="voiceStop" class="btn btn-ghost btn-sm" type="button">✧ Dừng</button>
+            </div>
+          </div>
+
+          <div id="voiceList" class="voice-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 捌 · LỆNH TƯƠNG TÁC -->
+    <section id="command" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">捌 · 指令</span>
+          <span class="section-sub">— Công cụ trong phiên chơi —</span>
+          <h2 class="section-title">Hệ thống lệnh tương tác</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="command-box" data-reveal>
+          <div class="cmd-pills">
+            <button class="cmd-pill active" data-cmd="tinnhan" type="button">!tinnhan</button>
+            <button class="cmd-pill" data-cmd="bando" type="button">!bando</button>
+            <button class="cmd-pill" data-cmd="tinmat" type="button">!tinmat</button>
+            <button class="cmd-pill" data-cmd="skip" type="button">!skip</button>
+          </div>
+          <div id="cmdPreview" class="cmd-preview">📱 SIGNAL ENCRYPTED — ĐIỆN THOẠI CÁ NHÂN
+━━━━━━━━━━━━
+🔒 [TIN NHẮN GẦN NHẤT]
+▸ Chu Thừa Lục | 23:15
+  “Xe đã chờ dưới hầm B2. Đường hầm vượt cảng phía tây đang kẹt, đi lối cũ.”
+▸ A Kiệt | 22:40
+  “Bên võ quán vừa thu dọn xong, chưa thấy người lạ lảng vảng quanh cổng.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 玖 · KHỞI TẠO HỒ SƠ THIẾU GIA (TURN 0) -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-hanzi">玖 · 笺注</span>
+          <span class="section-sub">— Bắt đầu phiên nhập vai —</span>
+          <h2 class="section-title">Hướng dẫn & Mẫu Hồ Sơ Thiếu Gia</h2>
+          <div class="slash-line"></div>
+        </div>
+
+        <div class="guide-grid" data-reveal>
+          <div class="guide-panel">
+            <h4>♱ Lưu ý cốt lõi trước khi điền</h4>
+            <ul class="guide-list">
+              <li>▸ <strong>Chu Thừa Lục (36 tuổi · Nam):</strong> Cố định vị trí <strong>BOT (Thụ)</strong>, giữ kỷ luật thép chủ–tớ và phong thái điềm tĩnh.</li>
+              <li>▸ <strong>Nhân vật của bạn:</strong> Bắt buộc là <strong>Nam, từ 18 đến 35 tuổi</strong> (nhỏ hơn Lục — Niên hạ) và cố định vai trò <strong>TOP (Công)</strong>.</li>
+              <li>▸ <strong>Đồng bộ gia tộc:</strong> Họ gia tộc bạn nhập sẽ tự động đồng bộ sang Lão Gia và anh/em cùng cha khác mẹ Minh Khải.</li>
+              <li>▸ <strong>Chế độ 18+:</strong> Chọn <code>[1] Tiết chế / Điện ảnh Noir</code> (gợi cảm sạch sẽ) hoặc <code>[2] Trực diện / Trần trụi</code> tùy gu đọc.</li>
+            </ul>
+            <a id="guideAiLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">✦ Mở Google AI Studio ↗</a>
+          </div>
+
+          <div class="guide-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <h4 style="margin:0;">✦ Biểu mẫu khởi tạo Turn 0</h4>
+              <div class="form-toolbar">
+                <button id="toggleFormMode" class="btn btn-ghost btn-sm" type="button">👁 Xem văn bản mẫu</button>
+                <button id="resetFormBtn" class="btn btn-ghost btn-sm" type="button">↺ Khôi phục</button>
+                <button id="copyProfileBtn" class="btn btn-primary btn-sm" type="button">✦ Sao chép mẫu</button>
+              </div>
+            </div>
+
+            <div id="profileFields" class="profile-fields">
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="fFullName">Họ và tên Thiếu gia</label>
+                  <input id="fFullName" type="text" />
+                </div>
+                <div class="field-group">
+                  <label for="fClanName">Tên Gia tộc Mafia</label>
+                  <input id="fClanName" type="text" />
+                </div>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="fAge">Tuổi (Bắt buộc 18 – 35)</label>
+                  <input id="fAge" type="number" min="18" max="35" />
+                </div>
+                <div class="field-group">
+                  <label for="fPronoun">Đại từ ngôi 3 (cậu / anh / y)</label>
+                  <input id="fPronoun" type="text" />
+                </div>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="fAddressing">Cách gọi Chu Thừa Lục</label>
+                  <input id="fAddressing" type="text" />
+                </div>
+                <div class="field-group">
+                  <label for="fNsfwMode">Gu ngôn ngữ 18+</label>
+                  <select id="fNsfwMode">
+                    <option value="[1] Tiết chế / Điện ảnh Noir">[1] Tiết chế / Điện ảnh Noir</option>
+                    <option value="[2] Trực diện / Trần trụi">[2] Trực diện / Trần trụi</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="fRank">Vị thế trong cuộc tranh quyền thừa kế</label>
+                <input id="fRank" type="text" />
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="fBuild">Chiều cao & Vóc dáng</label>
+                  <input id="fBuild" type="text" />
+                </div>
+                <div class="field-group">
+                  <label for="fScent">Mùi hương cơ thể</label>
+                  <input id="fScent" type="text" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="fFace">Đường nét gương mặt & Thần thái</label>
+                <input id="fFace" type="text" />
+              </div>
+
+              <div class="field-group">
+                <label for="fPersonality">Tính cách & Cách đối xử với Lục</label>
+                <textarea id="fPersonality" rows="2"></textarea>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="fSecret">Bí mật cá nhân (hoặc Tự động)</label>
+                  <input id="fSecret" type="text" />
+                </div>
+                <div class="field-group">
+                  <label for="fOpening">Bối cảnh Mở màn</label>
+                  <select id="fOpening">
+                    <option value="Tự động">Tự động (Khớp 100% hồ sơ)</option>
+                    <option value="Đêm mưa trong khoang sau chiếc xe chống đạn vừa thoát khỏi cuộc phục kích của Hòa Hưng Xã ở Cửu Long">Gợi ý 1: Xe chống đạn ở Cửu Long</option>
+                    <option value="Rạng sáng yên tĩnh tại phòng tập kín phía sau Võ quán Kiếm đạo khi Lục đang mặc hakama trắng vung kiếm">Gợi ý 2: Võ quán Kiếm đạo rạng sáng</option>
+                    <option value="Đêm khuya tại Tư dinh trên Đỉnh Thái Bình, Lục đứng trực ngoài cửa hành lang trong bộ âu phục đen còn vương mùi mưa">Gợi ý 3: Tư dinh Đỉnh Thái Bình</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <pre id="templatePreview" class="template-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" type="button">✕</button>
+      <img id="lightboxImg" alt="Ảnh phóng to" />
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>周承陆 · Cảng Thơm Mưa Đêm · Chu Thừa Lục Profile</p>
+      <p style="margin-top:6px;"><a id="footerMainLink" href="#" style="color:var(--accent-neon);">≺✦ Quay về Website chính</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="config/links.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/theme-audio.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/profile-form.js"></script>
+</body>
+</html>
