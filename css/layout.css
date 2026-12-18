@@ -2,20 +2,25 @@
    GATE SHUTTER SPLIT, HEADER, DRAWER, RADIO, MARQUEE & HERO
    ========================================================= */
 
-/* --- Gate Intro với 2 cánh cửa tách đôi --- */
+/* --- Gate Intro --- */
 .gate-overlay {
   position: fixed;
   inset: 0;
-  z-index: 5000;
+  z-index: 9500;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   overflow: hidden;
+  background: #06080d;
+}
+
+.gate-overlay.splitting {
+  background: transparent;
 }
 
 .gate-overlay.hidden {
-  visibility: hidden;
+  display: none;
   pointer-events: none;
 }
 
@@ -23,9 +28,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.5%;
+  width: 51%;
   background:
-    radial-gradient(circle at center, rgba(14, 50, 107, 0.32), transparent 65%),
+    radial-gradient(circle at center, rgba(14, 50, 107, 0.35), transparent 65%),
     #06080d;
   transition: transform 0.72s var(--ease-noir);
   z-index: 1;
@@ -33,12 +38,12 @@
 
 .gate-shutter.left {
   left: 0;
-  border-right: 1px solid rgba(247, 10, 75, 0.22);
+  border-right: 1px solid rgba(247, 10, 75, 0.28);
 }
 
 .gate-shutter.right {
   right: 0;
-  border-left: 1px solid rgba(247, 10, 75, 0.22);
+  border-left: 1px solid rgba(247, 10, 75, 0.28);
 }
 
 .gate-seam {
@@ -59,11 +64,11 @@
 }
 
 .gate-overlay.splitting .gate-shutter.left {
-  transform: translate3d(-102%, 0, 0);
+  transform: translate3d(-104%, 0, 0);
 }
 
 .gate-overlay.splitting .gate-shutter.right {
-  transform: translate3d(102%, 0, 0);
+  transform: translate3d(104%, 0, 0);
 }
 
 .gate-card {
@@ -71,13 +76,13 @@
   z-index: 2;
   max-width: 550px;
   width: 100%;
-  background: rgba(10, 17, 36, 0.92);
-  border: 1px solid rgba(247, 10, 75, 0.45);
+  background: #0a1226; /* Nền đặc 100%, không xuyên thấu */
+  border: 1px solid rgba(247, 10, 75, 0.5);
   border-radius: var(--radius-lg);
   padding: 38px 30px;
   text-align: center;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
-  transition: opacity 0.35s ease, transform 0.45s var(--ease-noir);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
+  transition: opacity 0.32s ease, transform 0.42s var(--ease-noir);
 }
 
 .gate-overlay.splitting .gate-card {
@@ -314,7 +319,6 @@
   z-index: 1;
 }
 
-/* Lưỡi kiếm sáng quét chéo khi hover */
 .portrait-card::after,
 .media-frame::after {
   content: "";
@@ -335,7 +339,6 @@
   transform: skewX(-24deg) translate3d(380%, 0, 0);
 }
 
-/* 4 góc ngắm Tactical HUD */
 .hud-corners {
   position: absolute;
   inset: 10px;

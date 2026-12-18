@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Chu Thừa Lục (周承陆) — Cảng Thơm Mưa Đêm | Hồng Kông Noir</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,29 +12,25 @@
     rel="stylesheet"
   />
 
-  <!-- CSS Modules -->
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/sections.css" />
 </head>
 <body>
-<div class="ambient-glow"></div>
+  <div class="ambient-glow"></div>
   <div class="bg-hanzi-watermark">周承陆 · 香港夜雨</div>
   <div id="cursorSpotlight" class="cursor-spotlight"></div>
   <div id="themeSweep" class="theme-sweep"></div>
   <video id="bgVideo" class="bg-video" autoplay loop muted playsinline></video>
   <canvas id="rainCanvas"></canvas>
   <div id="bladeProgress" class="blade-progress"></div>
-  <!-- Nền Hào Quang Đèn Lồng, Spotlight PC, Video & Canvas Mưa Đêm -->
-  <div class="ambient-glow"></div>
-  <div id="cursorSpotlight" class="cursor-spotlight"></div>
-  <video id="bgVideo" class="bg-video" autoplay loop muted playsinline></video>
-  <canvas id="rainCanvas"></canvas>
-  <div id="bladeProgress" class="blade-progress"></div>
 
-  <!-- Gate Intro -->
+  <!-- Gate Intro (Có 2 cánh cửa tách đôi + tia chém chính giữa) -->
   <div id="gateOverlay" class="gate-overlay">
+    <div class="gate-shutter left"></div>
+    <div class="gate-shutter right"></div>
+    <div class="gate-seam"></div>
     <div class="gate-card">
       <div class="gate-lantern">陆</div>
       <div class="gate-hanzi">周承陆 · 香港夜雨</div>
@@ -164,7 +159,6 @@
             <span>红灯 · 夜港</span>
           </div>
 
-          <!-- Nút CTA -->
           <div class="hero-cta">
             <a id="heroAiLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-magnetic">✦ Mở Google AI Studio ↗</a>
             <a href="#guide" class="btn btn-ghost btn-magnetic">✎ Mẫu Hồ Sơ Thiếu Gia</a>
@@ -172,7 +166,7 @@
         </div>
 
         <div class="hero-visual" data-reveal="right">
-         <div id="heroTiltCard" class="portrait-card zoomable-frame">
+          <div id="heroTiltCard" class="portrait-card zoomable-frame">
             <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
             <img id="heroPortraitImg" alt="Chân dung Chu Thừa Lục" />
             <div class="portrait-placeholder">
@@ -201,7 +195,8 @@
         </div>
       </div>
     </section>
-    <!-- Đặt ngay sau </section> của Hero -->
+
+    <!-- Dải băng chạy Neon -->
     <div class="neon-marquee">
       <div class="marquee-track">
         <span><b>周承陆</b> · CẢNG THƠM MƯA ĐÊM</span>
@@ -237,8 +232,7 @@
           </p>
         </div>
 
-        <div class="info-grid" data-reveal>
-            <div class="info-grid stagger-grid" data-reveal></div>
+        <div class="info-grid stagger-grid" data-reveal>
           <div class="info-card">
             <h5>Thông tin chung</h5>
             <p>36 tuổi | Cao 1m86 | Giao tiếp thành thạo tiếng Quảng Đông, Phổ thông, tiếng Anh và tiếng Nhật | Xưng hô mặc định: <strong>Tôi – Cậu chủ</strong>.</p>
@@ -277,8 +271,7 @@
           <button class="tab-btn" data-wardrobe-filter="detail" type="button">Chi tiết</button>
         </div>
 
-        <div class="card-grid-4" data-reveal>
-            <div class="card-grid-4 stagger-grid" data-reveal></div>
+        <div class="card-grid-4 stagger-grid" data-reveal>
           <article class="wardrobe-card" data-category="duty">
             <div class="media-frame zoomable-frame">
               <img id="wardrobeSuitImg" alt="Âu phục đen hộ tống" />
@@ -362,8 +355,7 @@
           <div class="route-node"><span class="route-dot"></span><strong>Ma Cao</strong></div>
         </div>
 
-        <div class="location-grid" data-reveal>
-            <div class="location-grid stagger-grid" data-reveal></div>
+        <div class="location-grid stagger-grid" data-reveal>
           <article class="location-card">
             <div class="media-frame zoomable-frame">
               <img id="locPeakImg" alt="Đỉnh Thái Bình" />
@@ -437,8 +429,7 @@
           <div class="slash-line"></div>
         </div>
 
-        <div class="rules-grid" data-reveal>
-            <div class="rules-grid stagger-grid" data-reveal></div>
+        <div class="rules-grid stagger-grid" data-reveal>
           <div class="rule-card">
             <div class="rule-num">01</div>
             <h4>Kỷ luật thép 80/20</h4>
@@ -473,8 +464,7 @@
           <div class="slash-line"></div>
         </div>
 
-        <div class="npc-grid" data-reveal>
-            <div class="npc-grid stagger-grid" data-reveal></div>
+        <div class="npc-grid stagger-grid" data-reveal>
           <div class="npc-card">
             <h4>Lão Gia</h4>
             <span class="npc-role">62 tuổi · Đương gia tối cao</span>
@@ -595,7 +585,7 @@
       </div>
     </section>
 
-    <!-- 玖 · KHỞI TẠO HỒ SƠ THIẾU GIA (TURN 0) -->
+    <!-- 玖 · KHỞI TẠO HỒ SƠ THIẾU GIA -->
     <section id="guide" class="section">
       <div class="container">
         <div class="section-header" data-reveal>
@@ -714,7 +704,6 @@
     </section>
   </main>
 
-  <!-- Lightbox -->
   <div id="lightbox" class="lightbox">
     <div class="lightbox-inner">
       <button id="lightboxClose" class="lightbox-close" type="button">✕</button>
@@ -722,7 +711,6 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="toast"></div>
 
   <footer class="site-footer">
@@ -732,7 +720,6 @@
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script src="config/links.js"></script>
   <script src="js/effects.js"></script>
   <script src="js/theme-audio.js"></script>
