@@ -14,10 +14,10 @@ window.SITE_CONFIG = {
   },
 
   wardrobeImages: {
-    suit: "assets/wardrobe/suit.jpg",       // Âu phục đen & đồng hồ cơ
-    hakama: "assets/wardrobe/hakama.jpg",   // Bộ hakama trắng ở Võ quán Kiếm đạo
-    coat: "assets/wardrobe/coat.jpg",       // Áo măng tô / thường phục đêm mưa
-    ring: "assets/wardrobe/ring.jpg",       // Chi tiết chiếc nhẫn ngón út & bàn tay
+    suit: "assets/suit.png",       // Âu phục đen & đồng hồ cơ
+    hakama: "assets/hakama.png",   // Bộ hakama trắng ở Võ quán Kiếm đạo
+    coat: "assets/coat.png",       // Áo măng tô / thường phục đêm mưa
+    ring: "assets/ring.png",       // Chi tiết chiếc nhẫn ngón út & bàn tay
   },
 
   locationImages: {
