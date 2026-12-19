@@ -1,5 +1,5 @@
 /* =========================================================
-   GATE SHUTTER SPLIT (THẤY VIDEO NỀN), HEADER, DRAWER, HERO
+   GATE KÍNH MỜ ĐỒNG BỘ ẢNH + VIDEO NỀN, HEADER, DRAWER, HERO
    ========================================================= */
 
 /* --- Gate Intro --- */
@@ -20,27 +20,35 @@
   pointer-events: none;
 }
 
-/* Cánh cửa tối mờ để video nền & mưa vẫn chạy phía sau */
+/* 2 cánh cửa tối mờ để video nền & mưa vẫn chạy phía sau (không có sọc giữa) */
 .gate-shutter {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 51%;
-  background:
-    radial-gradient(circle at center, rgba(14, 50, 107, 0.25), transparent 65%),
-    rgba(6, 8, 13, 0.56);
-  transition: transform 0.72s var(--ease-noir);
+  width: 50%;
+  background: rgba(6, 8, 13, 0.52);
+  transition: transform 0.72s var(--ease-noir), border-color 0.25s ease;
   z-index: 1;
 }
 
 .gate-shutter.left {
   left: 0;
-  border-right: 1px solid rgba(247, 10, 75, 0.28);
+  border-right: 1px solid transparent;
 }
 
 .gate-shutter.right {
   right: 0;
-  border-left: 1px solid rgba(247, 10, 75, 0.28);
+  border-left: 1px solid transparent;
+}
+
+.gate-overlay.splitting .gate-shutter.left {
+  border-right-color: rgba(247, 10, 75, 0.55);
+  transform: translate3d(-104%, 0, 0);
+}
+
+.gate-overlay.splitting .gate-shutter.right {
+  border-left-color: rgba(247, 10, 75, 0.55);
+  transform: translate3d(104%, 0, 0);
 }
 
 .gate-seam {
@@ -52,7 +60,7 @@
   margin-left: -1.5px;
   background: linear-gradient(180deg, transparent, #ff477e, #f70a4b, #ff477e, transparent);
   opacity: 0;
-  z-index: 3;
+  z-index: 6;
   pointer-events: none;
 }
 
@@ -60,17 +68,13 @@
   animation: gateSeamSlash 0.55s var(--ease-noir) forwards;
 }
 
-.gate-overlay.splitting .gate-shutter.left {
-  transform: translate3d(-104%, 0, 0);
-}
-
-.gate-overlay.splitting .gate-shutter.right {
-  transform: translate3d(104%, 0, 0);
-}
-
+/* Khối Gate Card kính mờ đồng bộ ảnh chính */
 .gate-card {
   position: relative;
-  z-index: 2;
+  z-index: 5;
+  display: block;
+  opacity: 1;
+  visibility: visible;
   max-width: 550px;
   width: 100%;
   overflow: hidden;
@@ -88,7 +92,6 @@
   transition: opacity 0.32s ease, transform 0.42s var(--ease-noir);
 }
 
-/* Lớp ảnh chính làm mờ kính bên trong khối Gate Card */
 .gate-card-bg {
   position: absolute;
   inset: -18px;
@@ -105,7 +108,6 @@
   opacity: 0.72;
 }
 
-/* Lớp phủ kính khói giữ chữ luôn sắc nét */
 .gate-card::before {
   content: "";
   position: absolute;
@@ -129,7 +131,7 @@
   .gate-card {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(10, 16, 34, 0.72);
+    background: rgba(10, 16, 34, 0.74);
   }
 }
 
