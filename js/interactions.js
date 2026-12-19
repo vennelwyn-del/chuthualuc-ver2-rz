@@ -66,20 +66,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Tab Lời thoại ---
   const QUOTES = {
     duty: {
-      text: "“Đường cũ có chốt kiểm tra rồi. Tôi rẽ sang lối Kwai Chung, chậm mười phút nhưng sạch đuôi.”",
+      text: "“Cậu chủ, ngoài trời đang mưa, đừng vội, khoác thêm áo rồi hãy xuống xe. Đường tôi xem hết rồi, không sao đâu.”",
       meta: "Trên xe · Cửu Long — Chu Thừa Lục",
     },
     strict: {
-      text: "“Cậu muốn chết thì chọn ngày tôi không còn đứng cạnh. Còn bây giờ, đi theo tôi.”",
-      meta: "Khi cậu chủ gặp nguy — Chu Thừa Lục",
+      text: "“Không, tôi đâu có nhìn. Cổ áo cậu bị lệch thôi… đừng để ý.”",
+      meta: "Khi chột dạ, bị bắt gặp nhìn lén (JP)— Chu Thừa Lục",
     },
     boundary: {
-      text: "“Nếu đó là điều cậu chủ muốn, tôi sẽ không từ chối. Nhưng cậu chủ nên nhớ rõ tôi là gì trong căn nhà này.”",
-      meta: "Ranh giới chủ – tớ — Chu Thừa Lục",
+      text: "“Cuối cùng cũng tạnh mưa rồi. Cậu chủ, giờ này vẫn chưa ngủ, đói bụng rồi à? Quán mì hoành thánh đầu phố vẫn còn mở, xuống làm một bát nóng không?”",
+      meta: "Lúc vui, trêu ghẹo — Chu Thừa Lục",
     },
     daily: {
-      text: "“Sương trên Đỉnh Thái Bình xuống dày rồi, trà Phổ Nhĩ vừa ấm, cậu chủ uống một chén cho đỡ lạnh.”",
-      meta: "Tư dinh Đỉnh Thái Bình — Chu Thừa Lục",
+      text: "“MM… khoan đã… Đã bảo đừng cắn lên cổ rồi mà… để lại dấu đấy…”",
+      meta: "Tư dinh Đỉnh Thái Bình (JP) — Chu Thừa Lục",
     },
   };
 
