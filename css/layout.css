@@ -73,22 +73,63 @@
   z-index: 2;
   max-width: 550px;
   width: 100%;
-  background: rgba(10, 18, 38, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(247, 10, 75, 0.52);
+  overflow: hidden;
+  background: rgba(10, 16, 34, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-lg);
   padding: 38px 30px;
   text-align: center;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(247, 10, 75, 0.34);
   transition: opacity 0.32s ease, transform 0.42s var(--ease-noir);
+}
+
+/* Lớp ảnh chính làm mờ kính bên trong khối Gate Card */
+.gate-card-bg {
+  position: absolute;
+  inset: -18px;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 20%;
+  filter: blur(18px) brightness(0.55) saturate(1.18);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+
+.gate-card-bg.loaded {
+  opacity: 0.72;
+}
+
+/* Lớp phủ kính khói giữ chữ luôn sắc nét */
+.gate-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    160deg,
+    rgba(247, 10, 75, 0.14) 0%,
+    rgba(8, 12, 24, 0.56) 48%,
+    rgba(11, 26, 60, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.gate-card-content {
+  position: relative;
+  z-index: 2;
 }
 
 @media (max-width: 900px) {
   .gate-card {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(10, 18, 38, 0.94);
+    background: rgba(10, 16, 34, 0.72);
   }
 }
 
@@ -97,61 +138,102 @@
   transform: scale(0.95);
 }
 
-.gate-lantern {
-  width: 54px;
-  height: 76px;
-  margin: 0 auto 14px;
-  border-radius: 26px;
-  background: radial-gradient(circle at 50% 42%, #ff3b6b 0%, #f70a4b 52%, #8a032b 100%);
-  border: 2px solid #080b10;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-hanzi);
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #140208;
-  transform-origin: top center;
-  animation: lanternSway 4.2s ease-in-out infinite;
+/* Khung ảnh chính Chu Thừa Lục thay cho đèn lồng */
+.gate-avatar {
+  width: 98px;
+  height: 98px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #f70a4b 0%, #2d6cdf 55%, #b80439 100%);
+  box-shadow: 0 10px 28px rgba(247, 10, 75, 0.32);
   position: relative;
 }
 
-.gate-lantern::before,
-.gate-lantern::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+.gate-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  display: none;
   background: #080b10;
-  border: 1px solid rgba(247, 10, 75, 0.6);
 }
 
-.gate-lantern::before { top: -7px; width: 24px; height: 6px; border-radius: 3px; }
-.gate-lantern::after { bottom: -7px; width: 22px; height: 6px; border-radius: 3px; }
+.gate-avatar img.loaded {
+  display: block;
+}
+
+.gate-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #1b2848, #080b10);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hanzi);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #f70a4b;
+}
 
 .gate-hanzi {
   font-family: var(--font-hanzi);
   font-size: 0.88rem;
   letter-spacing: 0.34em;
-  color: #f70a4b;
+  color: #ff477e;
   margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 
-.gate-tag { font-size: 0.76rem; letter-spacing: 0.14em; color: #93a4c7; margin-bottom: 6px; }
-.gate-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; color: #f4f6fb; line-height: 1.15; }
-.gate-subtitle { font-size: 0.88rem; color: #f70a4b; margin-bottom: 20px; }
+.gate-tag {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: #c2cee6;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+.gate-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.15;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+}
+
+.gate-subtitle {
+  font-size: 0.88rem;
+  color: #ff477e;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
 
 .gate-quote {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.05rem;
-  color: #d6deee;
+  color: #eef2fa;
   border-left: 2px solid #f70a4b;
   padding: 6px 0 6px 16px;
   text-align: left;
   margin-bottom: 26px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
-.gate-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.gate-actions .btn-ghost {
+  background: rgba(11, 20, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f2f4f8;
+}
 
 /* --- Topbar --- */
 .topbar {
