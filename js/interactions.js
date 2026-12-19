@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       meta: "Lúc vui, trêu ghẹo — Chu Thừa Lục",
     },
     daily: {
-      text: "“MM… khoan đã… Đã bảo đừng cắn lên cổ rồi mà… để lại dấu đấy…”",
+      text: "“Mm… khoan đã… Đã bảo đừng cắn lên cổ rồi mà… để lại dấu đấy…”",
       meta: "Tư dinh Đỉnh Thái Bình (JP) — Chu Thừa Lục",
     },
   };

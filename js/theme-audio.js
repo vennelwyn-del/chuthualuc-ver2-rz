@@ -27,6 +27,24 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   loadImg("heroPortraitImg", cfg.media?.heroPortrait);
+  // Đồng bộ ảnh chính Chu Thừa Lục lên Gate Avatar & nền kính mờ của Gate Card
+  const gatePortraitSrc = cfg.media?.heroPortrait;
+  if (gatePortraitSrc) {
+    const gateAvatarImg = document.getElementById("gateAvatarImg");
+    const gateCardBg = document.getElementById("gateCardBg");
+    if (gateAvatarImg) {
+      gateAvatarImg.src = gatePortraitSrc;
+      gateAvatarImg.onload = () => {
+        gateAvatarImg.classList.add("loaded");
+        const fb = gateAvatarImg.parentElement?.querySelector(".gate-avatar-fallback");
+        if (fb) fb.style.display = "none";
+        if (gateCardBg) {
+          gateCardBg.style.backgroundImage = `url("${gatePortraitSrc}")`;
+          gateCardBg.classList.add("loaded");
+        }
+      };
+    }
+  }
   loadImg("wardrobeSuitImg", cfg.wardrobeImages?.suit);
   loadImg("wardrobeHakamaImg", cfg.wardrobeImages?.hakama);
   loadImg("wardrobeCoatImg", cfg.wardrobeImages?.coat);
