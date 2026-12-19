@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- Mẫu hiển thị 6 Lệnh tương tác (Khung mở phải, không lệch trên mọi màn hình) ---
+  // --- Mẫu hiển thị 6 Lệnh tương tác (Khung mở phải chuẩn Prompt) ---
   const CMD_SAMPLES = {
     tinnhan: `════════════════════════
 ┃ 📱 ĐƯỜNG DÂY MÃ HÓA
@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ────────────
 • Tự động cập nhật đồng hồ HUD, ca trực cận vệ và vết thương theo thời gian trôi qua.
-• Hệ thống sẽ dừng ngay tại biến cố nếu giữa chừng có phục kích, triệu tập hoặc Thanh tra Lý ghé qua.
+• Hệ thống sẽ dừng ngay tại biến cố nếu giữa chừng có phục kích, triệu tập từ Lão Gia hoặc Thanh tra Lý ghé qua.
 ════════════════════════`,
 
     tomtat: `════════════════════════
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ────────────
 ◈ DIỄN BIẾN CỐT LÕI
-▸ Tóm gọn tối đa 5–6 dòng cho các sự kiện chính đã qua trong phiên chơi.
+▸ Tóm gọn tối đa 5–6 dòng cho các mốc sự kiện đã qua trong phiên chơi.
 
 ────────────
 ◈ CỤC DIỆN & QUAN HỆ
@@ -170,19 +170,24 @@ document.addEventListener("DOMContentLoaded", () => {
 • Manh mối ĐÃ TỰ PHÁT HIỆN: Chỉ ghi chi tiết bạn đã tự tay kiểm tra
 ════════════════════════`,
 
-    ooc: `════════════════════════
-┃ 🛠️ ĐIỀU CHỈNH OOC
-┃ ▸ LỆNH /ooc [yêu cầu]
-════════════════════════
-◈ Ví dụ: /ooc Chỉnh lại lúc này đang ở võ quán thay vì trên xe
+    ooc: `◈ Cú pháp: /ooc [yêu cầu chỉnh sửa]
+• Nếu hợp lệ (chỉnh bối cảnh, thời gian, nhịp cảnh): Hệ thống thêm dòng 【ĐÃ ĐỒNG BỘ ĐIỀU CHỈNH OOC】 và viết lại mượt mà.
+• Nếu yêu cầu phá vỡ diễn biến hoặc đòi mở khóa bí mật sớm, hệ thống sẽ báo:
 
-────────────
-• Yêu cầu hợp lệ: Hệ thống đồng bộ và viết lại mượt mà.
-• Yêu cầu phá vỡ diễn biến hoặc đòi mở khóa bí mật sớm: Hệ thống từ chối và đề xuất hướng nhập vai phù hợp.
+════════════════════════
+┃ ⚠️ KIỂM ĐỊNH OOC
+┃ ▸ TỪ CHỐI GHI ĐÈ LOGIC
+════════════════════════
+◈ Xung đột: [Nêu ngắn gọn điểm sai với thực tế hiện trường]
+◈ Đề xuất:
+  ① [Gợi ý cách nhập vai hợp lệ với hiện trạng]
+  ② [Bỏ qua yêu cầu OOC và tiếp tục lượt trước]
 ════════════════════════`,
   };
 
   const cmdPreviewEl = document.getElementById("cmdPreview");
+  if (cmdPreviewEl) cmdPreviewEl.textContent = CMD_SAMPLES.tinnhan;
+
   document.querySelectorAll("[data-cmd]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-cmd]").forEach((b) => b.classList.remove("active"));
