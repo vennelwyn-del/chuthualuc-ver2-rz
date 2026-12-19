@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   links: {
     mainWebsite: "https://vennelwyn-del.github.io/Baoungdoinhau/", // Link về Website tổng của bạn
-    aiStudio: "#", // Link mở prompt Chu Thừa Lục trên Google AI Studio
+    aiStudio: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221tDdEt78jwMKjt1ymXHdIeHcb5wk7EUZS%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", // Link mở prompt Chu Thừa Lục trên Google AI Studio
   },
 
   media: {
