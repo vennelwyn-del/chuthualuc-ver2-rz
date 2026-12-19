@@ -21,10 +21,10 @@ window.SITE_CONFIG = {
   },
 
   locationImages: {
-    peak: "assets/locations/peak.jpg",       // Đỉnh Thái Bình
-    dojo: "assets/locations/dojo.jpg",       // Võ quán Kiếm đạo (Bán Sơn / Trung Hoàn)
-    kowloon: "assets/locations/kowloon.jpg", // Bến cảng Cửu Long & Hầm B2
-    clinic: "assets/locations/clinic.jpg",   // Phòng khám kín Trung Hoàn
+    peak: "assets/peak.png",       // Đỉnh Thái Bình
+    dojo: "assets/dojo.png",       // Võ quán Kiếm đạo (Bán Sơn / Trung Hoàn)
+    kowloon: "assets/kowloon.png", // Bến cảng Cửu Long & Hầm B2
+    clinic: "assets/clinic.png",   // Phòng khám kín Trung Hoàn
   },
 
   // Ảnh cho dàn NPC (bỏ file ảnh vào assets/npcs/ hoặc dán link ảnh trực tiếp)
