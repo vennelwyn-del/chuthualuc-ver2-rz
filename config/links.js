@@ -4,27 +4,27 @@
  */
 window.SITE_CONFIG = {
   links: {
-    mainWebsite: "#", // Link về Website tổng của bạn
+    mainWebsite: "https://vennelwyn-del.github.io/Baoungdoinhau/", // Link về Website tổng của bạn
     aiStudio: "#",    // Link mở prompt Chu Thừa Lục trên Google AI Studio
   },
 
   media: {
-    bgVideo: "",      // Link video nền .mp4 (tùy chọn)
-    heroPortrait: "", // Link ảnh chân dung Chu Thừa Lục (tỉ lệ dọc 3:4)
+    bgVideo: "assets/bgvideo.mp4",      // Link video nền .mp4 (tùy chọn)
+    heroPortrait: "assets/hero-portrait.jpg", // Link ảnh chân dung Chu Thừa Lục (tỉ lệ dọc 3:4)
   },
 
   wardrobeImages: {
-    suit: "",         // Âu phục đen & đồng hồ cơ
-    hakama: "",       // Bộ hakama trắng ở Võ quán Kiếm đạo
-    coat: "",         // Áo măng tô / thường phục đêm mưa
-    ring: "",         // Chi tiết chiếc nhẫn ngón út & bàn tay
+    suit: "assets/wardrobe/suit.jpg",         // Âu phục đen & đồng hồ cơ
+    hakama: "assets/wardrobe/hakama.jpg",       // Bộ hakama trắng ở Võ quán Kiếm đạo
+    coat: "assets/wardrobe/coat.jpg",         // Áo măng tô / thường phục đêm mưa
+    ring: "assets/wardrobe/ring.jpg",         // Chi tiết chiếc nhẫn ngón út & bàn tay
   },
 
   locationImages: {
-    peak: "",         // Đỉnh Thái Bình (Victoria Peak)
-    dojo: "",         // Võ quán Kiếm đạo (Bán Sơn / Trung Hoàn)
-    kowloon: "",      // Bến cảng Cửu Long & Hầm B2
-    clinic: "",       // Phòng khám kín Trung Hoàn
+    peak: "assets/locations/peak.jpg",         // Đỉnh Thái Bình (Victoria Peak)
+    dojo: "assets/locations/dojo.jpg",         // Võ quán Kiếm đạo (Bán Sơn / Trung Hoàn)
+    kowloon: "assets/locations/kowloon.jpg",      // Bến cảng Cửu Long & Hầm B2
+    clinic: "assets/locations/clinic.jpg",       // Phòng khám kín Trung Hoàn
   },
 
   radio: [
