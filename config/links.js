@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
 
   media: {
     bgVideo: "assets/bgvideo.mp4",           // Video nền .mp4 (hiển thị cả ở Gate & trong trang)
-    heroPortrait: "assets/hero-portrait.jpg", // Ảnh chân dung Chu Thừa Lục (tỉ lệ dọc 3:4)
+    heroPortrait: "assets/hero-portrait.png", // Ảnh chân dung Chu Thừa Lục (tỉ lệ dọc 3:4)
   },
 
   wardrobeImages: {
@@ -29,13 +29,13 @@ window.SITE_CONFIG = {
 
   // Ảnh cho dàn NPC (bỏ file ảnh vào assets/npcs/ hoặc dán link ảnh trực tiếp)
   npcImages: {
-    laoGia: "assets/npcs/lao-gia.jpg",           // Lão Gia (62 tuổi)
-    minhKhai: "assets/npcs/minh-khai.jpg",       // Minh Khải
-    nhiThuc: "assets/npcs/nhi-thuc.jpg",         // Nhị Thúc (54 tuổi)
-    aKiet: "assets/npcs/a-kiet.jpg",             // Trình Kiệt / A Kiệt (27 tuổi)
-    onDu: "assets/npcs/on-du.jpg",               // Bác sĩ Ôn Dữ (34 tuổi)
-    dongCa: "assets/npcs/dong-ca.jpg",           // Tạ Chấn Đông / Đông Ca (45 tuổi)
-    lyKinhTham: "assets/npcs/ly-kinh-tham.jpg",  // Thanh tra Lý Kính Thâm (38 tuổi)
+    laoGia: "assets/lao-gia.jpg",           // Lão Gia (62 tuổi)
+    minhKhai: "assets/minh-khai.jpg",       // Minh Khải
+    nhiThuc: "assets/nhi-thuc.jpg",         // Nhị Thúc (54 tuổi)
+    aKiet: "assets/a-kiet.png",             // Trình Kiệt / A Kiệt (27 tuổi)
+    onDu: "assets/on-du.png",               // Bác sĩ Ôn Dữ (34 tuổi)
+    dongCa: "assets/dong-ca.png",           // Tạ Chấn Đông / Đông Ca (45 tuổi)
+    lyKinhTham: "assets/ly-kinh-tham.png",  // Thanh tra Lý Kính Thâm (38 tuổi)
   },
 
   radio: [
