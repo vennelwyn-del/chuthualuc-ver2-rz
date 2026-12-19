@@ -1,5 +1,5 @@
 /**
- * QUẢN LÝ DARK/LIGHT SWEEP, GATE SHUTTER SPLIT, RADIO FM, VIDEO & VOICE + EQ
+ * QUẢN LÝ DARK/LIGHT SWEEP, GATE + VIDEO NỀN, RADIO FM & VOICE + EQ
  */
 document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.SITE_CONFIG || {};
@@ -35,11 +35,19 @@ document.addEventListener("DOMContentLoaded", () => {
   loadImg("locDojoImg", cfg.locationImages?.dojo);
   loadImg("locKowloonImg", cfg.locationImages?.kowloon);
   loadImg("locClinicImg", cfg.locationImages?.clinic);
+  loadImg("npcLaoGiaImg", cfg.npcImages?.laoGia);
+  loadImg("npcMinhKhaiImg", cfg.npcImages?.minhKhai);
+  loadImg("npcNhiThucImg", cfg.npcImages?.nhiThuc);
+  loadImg("npcAKietImg", cfg.npcImages?.aKiet);
+  loadImg("npcOnDuImg", cfg.npcImages?.onDu);
+  loadImg("npcDongCaImg", cfg.npcImages?.dongCa);
+  loadImg("npcLyKinhThamImg", cfg.npcImages?.lyKinhTham);
 
   const bgVideo = document.getElementById("bgVideo");
   if (bgVideo && cfg.media?.bgVideo) {
     bgVideo.src = cfg.media.bgVideo;
     bgVideo.classList.add("has-src");
+    bgVideo.play().catch(() => {});
   }
 
   // --- 2. Dark / Light Mode + Hiệu ứng sóng quét ---
@@ -57,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     themeBtn.textContent = next === "dark" ? "☾" : "☀";
     if (themeSweep) {
       themeSweep.classList.remove("active");
-      void themeSweep.offsetWidth; // Kích hoạt lại animation
+      void themeSweep.offsetWidth;
       themeSweep.classList.add("active");
     }
   });
@@ -157,19 +165,26 @@ document.addEventListener("DOMContentLoaded", () => {
     videoMuteBtn.textContent = bgVideo.muted ? "🔇 Video: Tắt" : "🔊 Video: Bật";
   });
 
-  // --- 4. Gate Shutter Split Animation ---
+  // --- 4. Gate Shutter Split (Cho phép Video chạy xuyên suốt ở Gate) ---
   const gate = document.getElementById("gateOverlay");
+  if (gate && !gate.classList.contains("hidden")) {
+    document.body.classList.add("gate-locked");
+  }
+
   const enterPage = (withMusic) => {
     if (!gate) return;
+    document.body.classList.remove("gate-locked");
     gate.classList.add("splitting");
     setTimeout(() => {
       gate.classList.add("hidden");
     }, 700);
     if (withMusic && tracks[trackIdx]?.src && !isPlaying) toggleRadio();
   };
+
   document.getElementById("enterWithMusic")?.addEventListener("click", () => enterPage(true));
   document.getElementById("enterSilent")?.addEventListener("click", () => enterPage(false));
   document.getElementById("reopenGateBtn")?.addEventListener("click", () => {
+    document.body.classList.add("gate-locked");
     gate?.classList.remove("hidden", "splitting");
   });
 

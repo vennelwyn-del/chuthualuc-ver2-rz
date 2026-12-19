@@ -2,7 +2,7 @@
    STYLES CHO TỪNG PHẦN NỘI DUNG
    ========================================================= */
 
-/* --- 1. Hồ sơ cơ bản --- */
+/* --- 1. Hồ sơ cơ bản & Backstory --- */
 .backstory-box {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -16,12 +16,12 @@
   font-family: var(--font-display);
   font-size: 1.25rem;
   color: var(--accent-neon);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .backstory-box p {
   color: var(--text-secondary);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .backstory-box p:last-child {
@@ -37,7 +37,6 @@
 .info-card,
 .wardrobe-card,
 .location-card,
-.rule-card,
 .npc-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -48,7 +47,6 @@
 .info-card:hover,
 .wardrobe-card:hover,
 .location-card:hover,
-.rule-card:hover,
 .npc-card:hover {
   transform: translate3d(0, -4px, 0);
   border-color: var(--border-strong);
@@ -66,9 +64,16 @@
   margin-bottom: 10px;
 }
 
-.info-card p {
-  font-size: 0.9rem;
+.info-card p,
+.info-card li {
+  font-size: 0.89rem;
   color: var(--text-secondary);
+}
+
+.info-card ul {
+  list-style: none;
+  display: grid;
+  gap: 7px;
 }
 
 /* --- 2. Tabs & Diện mạo --- */
@@ -226,37 +231,7 @@
   overflow: hidden;
 }
 
-/* --- 4. Nguyên tắc --- */
-.rules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
-}
-
-.rule-card {
-  padding: 24px 20px;
-}
-
-.rule-num {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  color: var(--accent-neon);
-  line-height: 1;
-  margin-bottom: 10px;
-}
-
-.rule-card h4 {
-  font-family: var(--font-display);
-  font-size: 1.22rem;
-  margin-bottom: 8px;
-}
-
-.rule-card p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-}
-
-/* --- 5. Nhân vật xung quanh --- */
+/* --- 4. Nhân vật xung quanh --- */
 .npc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
@@ -264,7 +239,17 @@
 }
 
 .npc-card {
-  padding: 20px 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.npc-media {
+  height: 210px;
+}
+
+.npc-card img {
+  object-position: center top;
 }
 
 .npc-card h4 {
@@ -285,7 +270,7 @@
   color: var(--text-secondary);
 }
 
-/* --- 6. Lời thoại --- */
+/* --- 5. Lời thoại --- */
 .quote-stage {
   max-width: 780px;
   margin: 0 auto;
@@ -310,7 +295,7 @@
   letter-spacing: 0.08em;
 }
 
-/* --- 7. Voice Archive --- */
+/* --- 6. Voice Archive --- */
 .voice-shell {
   max-width: 820px;
   margin: 0 auto;
@@ -364,7 +349,7 @@
   color: var(--text-secondary);
 }
 
-/* --- 8. Lệnh tương tác --- */
+/* --- 7. Lệnh tương tác --- */
 .command-box {
   max-width: 860px;
   margin: 0 auto;
@@ -407,7 +392,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* --- 9. Form User --- */
+/* --- 8. Form User --- */
 .guide-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -469,6 +454,16 @@
   font-size: 0.85rem;
 }
 
+.field-group textarea {
+  resize: vertical;
+  min-height: 62px;
+}
+
+.field-group select option {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
 .field-group input:focus,
 .field-group select:focus,
 .field-group textarea:focus {
@@ -480,6 +475,31 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+/* Nút gợi ý nhanh cho Bối cảnh Mở màn tự điền */
+.opening-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.chip-btn {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.chip-btn:hover,
+.chip-btn.active {
+  border-color: var(--accent-neon);
+  background: var(--accent-neon-soft);
+  color: var(--accent-neon);
 }
 
 .template-preview {

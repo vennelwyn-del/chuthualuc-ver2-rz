@@ -23,6 +23,25 @@ body {
   transition: background-color 0.38s ease, color 0.38s ease;
 }
 
+/* Ẩn toàn bộ nội dung trang khi Gate đang đóng (nhưng giữ Video + Mưa ở dưới) */
+body.gate-locked {
+  overflow: hidden;
+}
+
+body.gate-locked .topbar,
+body.gate-locked main,
+body.gate-locked .site-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.topbar,
+main,
+.site-footer {
+  transition: opacity 0.45s var(--ease-noir), visibility 0.45s;
+}
+
 /* Nền tĩnh đa lớp */
 .ambient-glow {
   position: fixed;
@@ -87,6 +106,7 @@ body {
   }
 }
 
+/* Video nền xuyên suốt từ Gate vào tới trong trang */
 .bg-video {
   position: fixed;
   inset: 0;
@@ -94,13 +114,26 @@ body {
   height: 100%;
   object-fit: cover;
   z-index: -2;
-  opacity: 0.16;
+  opacity: 0.24;
   pointer-events: none;
   display: none;
+  transition: opacity 0.55s ease;
 }
 
 .bg-video.has-src {
   display: block;
+}
+
+body.gate-locked .bg-video.has-src {
+  opacity: 0.45;
+}
+
+[data-theme="light"] .bg-video.has-src {
+  opacity: 0.13;
+}
+
+body.gate-locked[data-theme="light"] .bg-video.has-src {
+  opacity: 0.45;
 }
 
 #rainCanvas {

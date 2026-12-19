@@ -1,5 +1,5 @@
 /**
- * TƯƠNG TÁC GIAO DIỆN: MENU TRƯỢT, TAB LỌC, MẪU LỆNH, LIGHTBOX & NAV TRACKER
+ * TƯƠNG TÁC GIAO DIỆN: MENU TRƯỢT, TAB LỌC, 6 MẪU LỆNH, LIGHTBOX & NAV TRACKER
  */
 document.addEventListener("DOMContentLoaded", () => {
   // --- Toast Helper ---
@@ -71,14 +71,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     strict: {
       text: "“Cậu muốn chết thì chọn ngày tôi không còn đứng cạnh. Còn bây giờ, đi theo tôi.”",
-      meta: "Kích hoạt cưỡng chế an ninh — Chu Thừa Lục",
+      meta: "Khi phá vỡ vòng bảo vệ — Chu Thừa Lục",
     },
     boundary: {
       text: "“Nếu đó là điều cậu chủ muốn, tôi sẽ không từ chối. Nhưng cậu chủ nên nhớ rõ tôi là gì trong căn nhà này.”",
       meta: "Ranh giới chủ – tớ — Chu Thừa Lục",
     },
     daily: {
-      text: "“Sương trên đỉnh xuống dày rồi, trà Phổ Nhĩ vừa ấm, cậu chủ uống một chén cho đỡ lạnh.”",
+      text: "“Sương trên Đỉnh Thái Bình xuống dày rồi, trà Phổ Nhĩ vừa ấm, cậu chủ uống một chén cho đỡ lạnh.”",
       meta: "Tư dinh Đỉnh Thái Bình — Chu Thừa Lục",
     },
   };
@@ -97,32 +97,83 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- Mẫu hiển thị Lệnh tương tác ---
+  // --- Mẫu hiển thị 6 Lệnh tương tác (Đồng bộ Ver 2 Final) ---
   const CMD_SAMPLES = {
-    tinnhan: `📱 SIGNAL ENCRYPTED — ĐIỆN THOẠI CÁ NHÂN
-━━━━━━━━━━━━
-🔒 [TIN NHẮN GẦN NHẤT]
-▸ Chu Thừa Lục | 23:15
-  “Xe đã chờ dưới hầm B2. Đường hầm vượt cảng phía tây đang kẹt, đi lối cũ.”
-▸ A Kiệt | 22:40
-  “Bên võ quán vừa thu dọn xong, chưa thấy người lạ lảng vảng quanh cổng.”`,
-    bando: `🗺️ ĐỊNH VỊ HỒNG KÔNG — TRẠNG THÁI AN NINH
-━━━━━━━━━━━━
-▸ Đang ở: Đỉnh Thái Bình · Tư dinh Gia tộc
-▸ Thời tiết & Tầm nhìn: Mưa đêm rải rác, sương mù dày
-▸ Mức cảnh báo bề mặt: Yên ắng
-▸ Lộ trình gần nhất: Xuống dốc Trung Hoàn (~15–20 phút lái xe)`,
-    tinmat: `🗞️ HƯƠNG CẢNG — MẶT NỔI & TÌNH BÁO NGẦM
-━━━━━━━━━━━━
-📰 Báo mạng Hồng Kông:
-• “Cảng Kwai Chung tăng cường kiểm tra hải quan đêm nay do thời tiết xấu.”
-🕶️ Kênh giới ngầm:
-• “Phía Hòa Hưng Xã đang rục rịch đổi tuyến hàng qua Ma Cao cuối tuần này.”`,
-    skip: `⏩ TUA NHANH THỜI GIAN (!skip)
-━━━━━━━━━━━━
-Cú pháp: !skip [Khoảng thời gian] [Việc làm nền]
-Ví dụ: !skip 3 tiếng nghỉ ngơi tại tư dinh
-→ Hệ thống tự đồng bộ đồng hồ HUD và trạng thái vết thương; tự động ngắt ngay nếu phát sinh biến cố.`,
+    tinnhan: `╭──────────────────────────╮
+│ 📱 ĐƯỜNG DÂY MÃ HÓA      │
+│    ĐIỆN THOẠI CÁ NHÂN    │
+╰──────────────────────────╯
+◈ TIN NHẮN CHƯA ĐỌC / GẦN NHẤT
+▸ Chu Thừa Lục  •  23:15
+  “ Xe đã chờ dưới hầm bãi đỗ. Đường hầm Tây đang kẹt, tôi đi lối cũ. ”
+▸ A Kiệt  •  22:40
+  “ Võ quán vừa thu dọn xong, chưa thấy người lạ lảng vảng quanh cổng. ”
+────────────
+◈ NHÓM BẢO MẬT & NHẬT KÝ GỌI
+• Nhóm Cận vệ: “Đã đổi lịch trực ca đêm tại Đỉnh Thái Bình.”
+• Nhật ký gọi: Không có cuộc gọi nhỡ
+────────────────────────────`,
+
+    tinmat: `🗞️ HƯƠNG CẢNG — MẶT NỔI & MẠNG LƯỚI TÌNH BÁO NGẦM
+──────────────────────────
+📰 BÁO MẠNG CÔNG KHAI HỒNG KÔNG
+• ◈ Cảng Kwai Chung siết kiểm tra đêm • 21:30
+  “ Lực lượng tuần tra tăng cường rà soát tàu hàng ra vào do sương muối dày. ”
+• ◈ Đường hầm vượt Duy Cảng • 22:10
+  “ Đường hầm Hồng Khám ùn ứ cục bộ hướng sang Cửu Long. ”
+
+🕶️ KÊNH TÌNH BÁO NGẦM & THẢO LUẬN GIỚI
+• ▸ @Tai_Mắt_Cửu_Long • [Cảng Kwai Chung]
+  “ Người của Hòa Hưng Xã đang rục rịch đổi tuyến tàu ma qua Ma Cao. ”
+  ↳ @Kẻ_Đưa_Tin_Đường_Khẩu • [Nội khu]
+    “ Phe Khải Thiếu vừa hẹn kiểm toán sổ sách đầu tuần tới. ”
+    ↳ @Ẩn_Danh_Trung_Hoàn • [Ghi nhận Tổ O]
+      “ Xe của Thanh tra Lý vừa rẽ qua đoạn dốc Bán Sơn lúc chập tối. ”`,
+
+    bando: `╭──────────────────────────╮
+│ 🗺️ ĐỊNH VỊ HƯƠNG CẢNG    │
+│    TRẠNG THÁI AN NINH    │
+╰──────────────────────────╯
+◈ Đang ở: Đỉnh Thái Bình · Tư dinh Gia tộc
+◈ Thời tiết: Mưa đêm rải rác, sương muối dày
+◈ Cảnh báo: Yên ắng
+◈ Lộ trình: Đổ dốc xuống Bán Sơn / Trung Hoàn (~15–20 phút lái xe)
+────────────────────────────`,
+
+    skip: `╭──────────────────────────╮
+│ ⏩ TUA NHANH THỜI GIAN   │
+│    LỆNH !skip            │
+╰──────────────────────────╯
+◈ Cú pháp: !skip [thời gian] [hoạt động]
+▸ Ví dụ: !skip 3 tiếng nghỉ ngơi tại tư dinh
+────────────
+• Tự động cập nhật đồng hồ HUD, ca trực cận vệ và mức hồi phục vết thương.
+• Hệ thống sẽ dừng ngay tại biến cố nếu giữa chừng có phục kích hoặc triệu tập.`,
+
+    tomtat: `╭──────────────────────────╮
+│ 🗂️ HỒ SƠ MẬT             │
+│    TÓM TẮT TIẾN TRÌNH    │
+╰──────────────────────────╯
+◈ Mốc hiện tại: Turn X | [Giờ, Ngày/Tháng] | [Địa điểm]
+────────────
+◈ DIỄN BIẾN CỐT LÕI
+▸ Ghi lại ngắn gọn các cột mốc chính bạn đã trực tiếp trải qua.
+────────────
+◈ CỤC DIỆN & QUAN HỆ
+• Chu Thừa Lục: Khoảng cách chủ–tớ, xưng hô & chuyển biến đã thấy
+• Thế lực: Lão Gia / Minh Khải / Hòa Hưng Xã / Tổ O hiện tại
+• Manh mối ĐÃ TỰ PHÁT HIỆN: Chỉ ghi chi tiết bạn đã tự tay kiểm tra
+────────────────────────────`,
+
+    ooc: `╭──────────────────────────╮
+│ 🛠️ ĐIỀU CHỈNH OOC        │
+│    LỆNH /ooc [yêu cầu]   │
+╰──────────────────────────╯
+◈ Cú pháp: /ooc [yêu cầu chỉnh sửa nhịp truyện hoặc bối cảnh]
+▸ Ví dụ: /ooc Chỉnh lại lúc này đang ở hậu sảnh võ quán thay vì trên xe
+────────────
+• Nếu hợp lệ: Đồng bộ và viết lại mượt mà.
+• Nếu ép phá vỡ diễn biến tự nhiên hoặc đòi mở khóa sớm bí mật chưa tới lúc: Hệ thống sẽ đề xuất hướng nhập vai phù hợp.`,
   };
 
   const cmdPreviewEl = document.getElementById("cmdPreview");

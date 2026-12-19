@@ -1,14 +1,15 @@
 /* =========================================================
    BIẾN MÀU SẮC — HONG KONG NEON LANTERN & MIDNIGHT INDIGO
-   Đồng bộ 5 tông màu từ bảng palette tham chiếu
    ========================================================= */
 :root {
+  color-scheme: dark;
+
   /* DARK MODE (Mặc định): Đêm Cửu Long & Đèn Lồng Đỏ */
   --bg-primary: #080b10;        /* Midnight Ink Black */
   --bg-secondary: #0b1a3c;      /* Deep Indigo Night */
   --bg-harbor: #0e326b;         /* Cold Harbor Blue */
 
-  --bg-card: rgba(11, 20, 42, 0.78);
+  --bg-card: rgba(11, 20, 42, 0.8);
   --bg-glass: rgba(8, 11, 16, 0.84);
   --bg-elevated: #0d162c;
 
@@ -38,7 +39,9 @@
 }
 
 [data-theme="light"] {
-  /* LIGHT MODE: Sương Sáng Cảng Thơm (Trắng ngà - Xanh đêm - Đỏ chu sa) */
+  color-scheme: light;
+
+  /* LIGHT MODE: Sương Sáng Cảng Thơm */
   --bg-primary: #f4f6fb;
   --bg-secondary: #e7ecf7;
   --bg-harbor: #d8e1f3;
@@ -47,13 +50,13 @@
   --bg-glass: rgba(244, 246, 251, 0.9);
   --bg-elevated: #ffffff;
 
-  --text-primary: #0b1a3c;      /* Deep Indigo Ink */
+  --text-primary: #0b1a3c;
   --text-secondary: #2e3e63;
   --text-muted: #667596;
 
-  --accent-neon: #d1083f;       /* Refined Crimson */
+  --accent-neon: #d1083f;
   --accent-carmine: #9e0430;
-  --accent-blue: #0e326b;       /* Harbor Blue */
+  --accent-blue: #0e326b;
 
   --accent-neon-soft: rgba(209, 8, 63, 0.1);
   --accent-blue-soft: rgba(14, 50, 107, 0.1);

@@ -1,5 +1,5 @@
 /* =========================================================
-   GATE SHUTTER SPLIT, HEADER, DRAWER, RADIO, MARQUEE & HERO
+   GATE SHUTTER SPLIT (THẤY VIDEO NỀN), HEADER, DRAWER, HERO
    ========================================================= */
 
 /* --- Gate Intro --- */
@@ -12,10 +12,6 @@
   justify-content: center;
   padding: 20px;
   overflow: hidden;
-  background: #06080d;
-}
-
-.gate-overlay.splitting {
   background: transparent;
 }
 
@@ -24,14 +20,15 @@
   pointer-events: none;
 }
 
+/* Cánh cửa tối mờ để video nền & mưa vẫn chạy phía sau */
 .gate-shutter {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 51%;
   background:
-    radial-gradient(circle at center, rgba(14, 50, 107, 0.35), transparent 65%),
-    #06080d;
+    radial-gradient(circle at center, rgba(14, 50, 107, 0.25), transparent 65%),
+    rgba(6, 8, 13, 0.56);
   transition: transform 0.72s var(--ease-noir);
   z-index: 1;
 }
@@ -76,13 +73,23 @@
   z-index: 2;
   max-width: 550px;
   width: 100%;
-  background: #0a1226; /* Nền đặc 100%, không xuyên thấu */
-  border: 1px solid rgba(247, 10, 75, 0.5);
+  background: rgba(10, 18, 38, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(247, 10, 75, 0.52);
   border-radius: var(--radius-lg);
   padding: 38px 30px;
   text-align: center;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
   transition: opacity 0.32s ease, transform 0.42s var(--ease-noir);
+}
+
+@media (max-width: 900px) {
+  .gate-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(10, 18, 38, 0.94);
+  }
 }
 
 .gate-overlay.splitting .gate-card {
