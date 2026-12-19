@@ -127,9 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
 🕶️ KÊNH TÌNH BÁO NGẦM & THẢO LUẬN GIỚI
 • ▸ @Tai_Mắt_Cửu_Long • [Cảng Kwai Chung]
   “Người của Hòa Hưng Xã đang rục rịch đổi tuyến tàu ma qua Ma Cao.”
-  ↳ @Kẻ_Đưa_Tin_Đường_Khẩu • [Nội khu]
+  ╰─ @Kẻ_Đưa_Tin_Đường_Khẩu • [Nội khu]
     “Phe Khải Thiếu vừa hẹn kiểm toán sổ sách đầu tuần tới.”
-    ↳ @Ẩn_Danh_Trung_Hoàn • [Ghi nhận Tổ O]
+    ╰─ @Ẩn_Danh_Trung_Hoàn • [Ghi nhận Tổ O]
       “Xe của Thanh tra Lý vừa rẽ qua đoạn dốc Bán Sơn lúc chập tối.”`,
 
     bando: `════════════════════════
@@ -180,8 +180,8 @@ document.addEventListener("DOMContentLoaded", () => {
 ════════════════════════
 ◈ Xung đột: [Nêu ngắn gọn điểm sai với thực tế hiện trường]
 ◈ Đề xuất:
-  ① [Gợi ý cách nhập vai hợp lệ với hiện trạng]
-  ② [Bỏ qua yêu cầu OOC và tiếp tục lượt trước]
+  ▸ [1] [Gợi ý cách nhập vai hợp lệ với hiện trạng]
+  ▸ [2] [Bỏ qua yêu cầu OOC và tiếp tục lượt trước]
 ════════════════════════`,
   };
 
