@@ -29,14 +29,9 @@ window.SITE_CONFIG = {
 
   radio: [
     {
-      title: "Cảng Thơm Đêm Mưa",
-      subtitle: "Hương Cảng FM · Neon Nocturne",
-      src: "", // Dán link file .mp3 tại đây
-    },
-    {
-      title: "Ánh Đèn Cửu Long",
-      subtitle: "Hương Cảng FM · Đêm Mưa Lạnh",
-      src: "",
+      title: "八方來財·因果",
+      subtitle: "揽佬",
+      src: "assets/radio.mp3", // Dán link file .mp3 tại đây
     },
   ],
 
@@ -46,28 +41,28 @@ window.SITE_CONFIG = {
       title: "01 · Nhận lệnh hộ tống",
       caption: "“Đường cũ có chốt kiểm tra rồi. Tôi rẽ sang lối Kwai Chung, chậm mười phút nhưng sạch đuôi.”",
       duration: "0:09",
-      src: "",
+      src: "assets/voices/v1.mp3",
     },
     {
       id: "v2",
       title: "02 · Cảnh báo sinh tồn",
       caption: "“Cậu muốn chết thì chọn ngày tôi không còn đứng cạnh. Còn bây giờ, đi theo tôi.”",
       duration: "0:08",
-      src: "",
+      src: "assets/voices/v2.mp3",
     },
     {
       id: "v3",
       title: "03 · Ranh giới chủ – tớ",
       caption: "“Nếu đó là điều cậu chủ muốn, tôi sẽ không từ chối. Nhưng cậu chủ nên nhớ rõ tôi là gì trong căn nhà này.”",
       duration: "0:11",
-      src: "",
+      src: "assets/voices/v3.mp3",
     },
     {
       id: "v4",
       title: "04 · Khoảnh khắc đời thường",
       caption: "“Trà Phổ Nhĩ mới pha còn nóng, cậu chủ uống một chén rồi hãy xem sổ sách.”",
       duration: "0:07",
-      src: "",
+      src: "assets/voices/v4.mp3",
     },
   ],
 };
