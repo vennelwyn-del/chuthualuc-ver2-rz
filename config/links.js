@@ -29,9 +29,9 @@ window.SITE_CONFIG = {
 
   // Ảnh cho dàn NPC (bỏ file ảnh vào assets/npcs/ hoặc dán link ảnh trực tiếp)
   npcImages: {
-    laoGia: "assets/lao-gia.jpg",           // Lão Gia (62 tuổi)
-    minhKhai: "assets/minh-khai.jpg",       // Minh Khải
-    nhiThuc: "assets/nhi-thuc.jpg",         // Nhị Thúc (54 tuổi)
+    laoGia: "assets/lao-gia.png",           // Lão Gia (62 tuổi)
+    minhKhai: "assets/minh-khai.png",       // Minh Khải
+    nhiThuc: "assets/nhi-thuc.png",         // Nhị Thúc (54 tuổi)
     aKiet: "assets/a-kiet.png",             // Trình Kiệt / A Kiệt (27 tuổi)
     onDu: "assets/on-du.png",               // Bác sĩ Ôn Dữ (34 tuổi)
     dongCa: "assets/dong-ca.png",           // Tạ Chấn Đông / Đông Ca (45 tuổi)
